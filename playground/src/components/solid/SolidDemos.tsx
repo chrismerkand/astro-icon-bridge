@@ -1,5 +1,5 @@
 /** @jsxImportSource solid-js */
-import Icon from "astro-iconset/solid";
+import Icon from "astro-icon-bridge/solid";
 import iconAdjustment from "../../icons/adjustment.svg?icon";
 import iconFromAssets from "../../assets/import-only.svg?icon";
 

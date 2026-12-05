@@ -1,5 +1,5 @@
 ---
-import { Icon } from "astro-iconset/components";
+import { Icon } from "astro-icon-bridge/components";
 import Base from "../layouts/base.astro";
 import PageFooter from "../components/PageFooter.astro";
 import "../styles/feature-matrix.css";
@@ -15,13 +15,13 @@ const iconifyByVar = "bi:stars";
 ---
 
 <Base
-  title="astro-iconset — feature matrix"
+  title="astro-icon-bridge — feature matrix"
   description="Interactive matrix: name (local + Iconify), icon (*.svg?icon), sprite vs inline, sizing, a11y."
 >
   <a href="#main" class="skip">Skip to content</a>
 
   <header class="hero">
-    <p class="hero__eyebrow">astro-iconset · demo</p>
+    <p class="hero__eyebrow">astro-icon-bridge · demo</p>
     <h1 id="page-title">Icon feature matrix</h1>
     <p class="hero__lead">
       Manual checklist for <code>name</code> (registry), <code>icon</code> (<code>*.svg?icon</code>),
@@ -46,7 +46,7 @@ const iconifyByVar = "bi:stars";
       <header class="section__head">
         <h2 id="h-registry-local"><code>name</code> — local directory</h2>
         <p>
-          Icons from <code>src/icons/</code> via generated <code>virtual:astro-iconset</code>. Short names
+          Icons from <code>src/icons/</code> via generated <code>virtual:astro-icon-bridge</code>. Short names
           resolve to the <code>local</code> set; subfolders use <code>logos/…</code>.
         </p>
       </header>

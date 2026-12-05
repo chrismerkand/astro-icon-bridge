@@ -4,7 +4,7 @@ import vue from "@astrojs/vue";
 import svelte from "@astrojs/svelte";
 import preact from "@astrojs/preact";
 import solid from "@astrojs/solid-js";
-import icon from "astro-iconset";
+import iconBridge from "astro-icon-bridge";
 import tailwindcss from "@tailwindcss/vite";
 
 // Local icon directory demos: `/local-icons/` (`local-icons.astro`).
@@ -19,7 +19,7 @@ export default defineConfig({
     // Vue and Svelte use their own file extensions — no include needed
     vue(),
     svelte(),
-    icon({
+    iconBridge({
       iconDir: ["src/icons", "src/extra-icons"],
       iconDirs: {
         brand: "src/brand-icons",

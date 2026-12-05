@@ -1,21 +1,21 @@
 ---
 title: Configuration Reference
-description: Configuration options for the Astro Iconset integration.
+description: Configuration options for the Astro Icon Bridge integration.
 ---
 
 import { Aside, Badge } from "@astrojs/starlight/components";
 
 ## Configure the `icon` integration
 
-Pass options to `icon({ … })` in **`astro.config.mjs`**:
+Pass options to `iconBridge({ … })` in **`astro.config.mjs`**:
 
 ```diff lang="js" title="astro.config.mjs"
 import { defineConfig } from 'astro/config';
-+ import icon from 'astro-iconset';
++ import iconBridge from 'astro-icon-bridge';
 
 export default defineConfig({
 	integrations: [
-+		icon({ /* options */ })
++		iconBridge({ /* options */ })
 	]
 });
 ```
@@ -33,11 +33,11 @@ Filter which Iconify icons to include in the final server bundle. Only relevant 
 
 ```js {7-12}
 import { defineConfig } from "astro/config";
-import icon from "astro-iconset";
+import iconBridge from "astro-icon-bridge";
 
 export default defineConfig({
   integrations: [
-    icon({
+    iconBridge({
       include: {
         // Include only these `mdi` icons in the bundle
         mdi: ["account", "account-plus", "account-minus"],
@@ -69,11 +69,11 @@ The directory (or directories) from which local SVG files are loaded. Files are 
 
 ```js {7}
 import { defineConfig } from "astro/config";
-import icon from "astro-iconset";
+import iconBridge from "astro-icon-bridge";
 
 export default defineConfig({
   integrations: [
-    icon({
+    iconBridge({
       iconDir: "src/assets/icons",
     }),
   ],
@@ -83,7 +83,7 @@ export default defineConfig({
 **Multiple directories** (merged into the same `local` set — duplicate file names across folders cause a build error):
 
 ```js
-icon({
+iconBridge({
   iconDir: ["src/icons", "src/assets/icons"],
 });
 ```
@@ -103,7 +103,7 @@ icon({
 Map prefix names to directories. Each icon in a named directory is referenced as `prefix:name` instead of just `name`. Useful for avoiding name collisions when mixing icon sets from multiple folders.
 
 ```js
-icon({
+iconBridge({
   iconDirs: {
     brand: "src/brand-icons",
     ui: "src/ui-icons",
@@ -121,7 +121,7 @@ Reference icons with their prefix:
 To replace the default `local` (unprefixed) directory with a named one, set `iconDirs.local`:
 
 ```js
-icon({
+iconBridge({
   iconDirs: {
     local: "src/my-icons", // replaces the default src/icons
     brand: "src/brand-icons",
@@ -144,11 +144,11 @@ Override the SVGO configuration used to optimize local `.svg` files at build tim
 
 ```js {7-24}
 import { defineConfig } from "astro/config";
-import icon from "astro-iconset";
+import iconBridge from "astro-icon-bridge";
 
 export default defineConfig({
   integrations: [
-    icon({
+    iconBridge({
       svgoOptions: {
         multipass: true,
         plugins: [
@@ -198,11 +198,11 @@ The data attribute added to each rendered icon. It identifies the icon and acts 
 
 ```js {7}
 import { defineConfig } from "astro/config";
-import icon from "astro-iconset";
+import iconBridge from "astro-icon-bridge";
 
 export default defineConfig({
   integrations: [
-    icon({
+    iconBridge({
       dataAttr: "data-astro-icon", // rename — or set `false` to remove it
     }),
   ],

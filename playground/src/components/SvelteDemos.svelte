@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Icon from "astro-iconset/svelte";
+  import Icon from "astro-icon-bridge/svelte";
   import iconAdjustment from "../icons/adjustment.svg?icon";
   import iconFromAssets from "../assets/import-only.svg?icon";
 

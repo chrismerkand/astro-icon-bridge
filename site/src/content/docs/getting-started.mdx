@@ -1,14 +1,14 @@
 ---
 title: Getting Started
-description: Add Astro Iconset to your Astro project in a few steps.
+description: Add Astro Icon Bridge to your Astro project in a few steps.
 next:
-  link: /guides/customization/
+  link: /astro-icon-bridge/guides/customization/
   label: Local & Iconify icons
 ---
 
 import { Tabs, TabItem } from '@astrojs/starlight/components';
 
-Astro Iconset adds an **`Icon`** component and an Astro integration for local SVGs and [Iconify](https://iconify.design/) sets. This guide assumes you already have an Astro project. If not, see the [Astro installation guide](https://docs.astro.build/en/install/auto/).
+Astro Icon Bridge adds an **`Icon`** component and an Astro integration for local SVGs and [Iconify](https://iconify.design/) sets. This guide assumes you already have an Astro project. If not, see the [Astro installation guide](https://docs.astro.build/en/install/auto/).
 
 ## 1. Install the package
 
@@ -18,21 +18,21 @@ Run `astro add` to install the package and register the integration automaticall
 <TabItem label="npm">
 
 ```sh
-npx astro add astro-iconset
+npx astro add astro-icon-bridge
 ```
 
 </TabItem>
 <TabItem label="pnpm">
 
 ```sh
-pnpm astro add astro-iconset
+pnpm astro add astro-icon-bridge
 ```
 
 </TabItem>
 <TabItem label="Yarn">
 
 ```sh
-yarn astro add astro-iconset
+yarn astro add astro-icon-bridge
 ```
 
 </TabItem>
@@ -44,21 +44,21 @@ Or install manually with your package manager and follow step 2:
 <TabItem label="npm">
 
 ```sh
-npm install astro-iconset
+npm install astro-icon-bridge
 ```
 
 </TabItem>
 <TabItem label="pnpm">
 
 ```sh
-pnpm add astro-iconset
+pnpm add astro-icon-bridge
 ```
 
 </TabItem>
 <TabItem label="Yarn">
 
 ```sh
-yarn add astro-iconset
+yarn add astro-icon-bridge
 ```
 
 </TabItem>
@@ -68,12 +68,12 @@ yarn add astro-iconset
 
 Skip this step if you used `astro add`. Add the integration to **`astro.config.mjs`**:
 
-```diff title="astro.config.mjs" lang="js" ins="icon()"
+```diff title="astro.config.mjs" lang="js" ins="iconBridge()"
 import { defineConfig } from "astro/config";
-+ import icon from "astro-iconset";
++ import iconBridge from "astro-icon-bridge";
 
 export default defineConfig({
-  integrations: [icon()],
+  integrations: [iconBridge()],
 });
 ```
 
@@ -85,20 +85,20 @@ Place **`.svg`** files under **`src/icons/`** (the default). You may use subfold
 
 ```astro
 ---
-import { Icon } from "astro-iconset/components";
+import { Icon } from "astro-icon-bridge/components";
 ---
 
 <Icon name="my-icon" />
 ```
 
-If something does not work as expected, [open an issue](https://github.com/sudeep2003/astro-iconset/issues) with a minimal reproduction.
+If something does not work as expected, [open an issue](https://github.com/chrismerkand/astro-icon-bridge/issues) with a minimal reproduction.
 
 ## Next steps
 
 - **[Local & Iconify icons](/guides/customization/)** — Iconify sets, naming rules, `iconDir`, `iconDirs`.
 - **[SVG imports (`?icon`)](/guides/icon-imports/)** — Import a single file with `?icon` and pass `icon={…}`.
 - **[Components](/guides/components/)** — Props, sprites, and `is:inline`.
-- **[Framework islands](/guides/frameworks/)** — `astro-iconset/react`, `/vue`, `/svelte`, `/preact`, `/solid`.
+- **[Framework islands](/guides/frameworks/)** — `astro-icon-bridge/react`, `/vue`, `/svelte`, `/preact`, `/solid`.
 - **[CSS & styling](/guides/styling/)** — `data-icon`, `currentColor`, Tailwind, accessibility.
 - **[Configuration](/reference/configuration/)** — All options with types and defaults.
 - **[Troubleshooting](/guides/troubleshooting/)** — Icon not found, wrong size, TypeScript errors, SSR issues.
@@ -109,7 +109,7 @@ Most common patterns at a glance:
 
 ```astro
 ---
-import { Icon } from "astro-iconset/components";
+import { Icon } from "astro-icon-bridge/components";
 import logo from "../assets/logo.svg?icon";
 ---
 
@@ -136,13 +136,13 @@ import logo from "../assets/logo.svg?icon";
 | ------------------------------- | ------------------------------------------------------------------------ |
 | Add a local icon                | Drop a `.svg` file in `src/icons/`                                       |
 | Use an Iconify icon             | Install `@iconify-json/<set>` then use `name="set:icon"`                 |
-| Use in React/Vue/Svelte         | Import from `astro-iconset/react` (or `/vue`, `/svelte`, etc.)           |
+| Use in React/Vue/Svelte         | Import from `astro-icon-bridge/react` (or `/vue`, `/svelte`, etc.)           |
 | Change icon color               | Add `class="text-blue-500"` or `color` CSS — needs `currentColor` in SVG |
 | Change icon size                | Add `size={24}` or `width`/`height` props                                |
-| Fix TypeScript error on `?icon` | Add `/// <reference types="astro-iconset/svg-icon" />` to `src/env.d.ts` |
+| Fix TypeScript error on `?icon` | Add `/// <reference types="astro-icon-bridge/svg-icon" />` to `src/env.d.ts` |
 | Shrink SSR bundle               | Add `include: { mdi: ["…"] }` to integration options                     |
 
-## Updating Astro Iconset
+## Updating Astro Icon Bridge
 
 Third-party integrations are not handled by `@astrojs/upgrade`. Install the latest tag manually:
 
@@ -150,28 +150,28 @@ Third-party integrations are not handled by `@astrojs/upgrade`. Install the late
 <TabItem label="npm">
 
 ```sh
-npm install astro-iconset@latest
+npm install astro-icon-bridge@latest
 ```
 
 </TabItem>
 <TabItem label="pnpm">
 
 ```sh
-pnpm add astro-iconset@latest
+pnpm add astro-icon-bridge@latest
 ```
 
 </TabItem>
 <TabItem label="Yarn">
 
 ```sh
-yarn add astro-iconset@latest
+yarn add astro-icon-bridge@latest
 ```
 
 </TabItem>
 </Tabs>
 
-See the [changelog](https://github.com/sudeep2003/astro-iconset/blob/main/packages/astro-iconset/CHANGELOG.md) for release notes.
+See the [changelog](https://github.com/chrismerkand/astro-icon-bridge/blob/main/packages/astro-icon-bridge/CHANGELOG.md) for release notes.
 
 ## Troubleshooting
 
-See the **[Troubleshooting guide](/guides/troubleshooting/)** for solutions to common errors: icon not found, wrong size or color, TypeScript `?icon` errors, and SSR bundle issues. For Astro itself, start with the [Astro documentation](https://docs.astro.build). For bugs and feature requests, use [GitHub issues](https://github.com/sudeep2003/astro-iconset/issues).
+See the **[Troubleshooting guide](/guides/troubleshooting/)** for solutions to common errors: icon not found, wrong size or color, TypeScript `?icon` errors, and SSR bundle issues. For Astro itself, start with the [Astro documentation](https://docs.astro.build). For bugs and feature requests, use [GitHub issues](https://github.com/chrismerkand/astro-icon-bridge/issues).

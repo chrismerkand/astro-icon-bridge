@@ -3,20 +3,20 @@
  * Demo: `include` limits an installed `@iconify-json/*` pack to specific icon names.
  * Uses @iconify-json/mdi with only `home` and `download` — reference as `mdi:…` (Iconify id).
  */
-import { Icon } from "astro-iconset/components";
+import { Icon } from "astro-icon-bridge/components";
 import PageFooter from "../components/PageFooter.astro";
 import Base from "../layouts/base.astro";
 import "../styles/feature-matrix.css";
 ---
 
 <Base
-  title="astro-iconset — Iconify subset (MDI)"
+  title="astro-icon-bridge — Iconify subset (MDI)"
   description="include option: only selected icons from @iconify-json/mdi, e.g. mdi:home and mdi:download."
 >
   <a href="#main" class="skip">Skip to content</a>
 
   <header class="hero">
-    <p class="hero__eyebrow">astro-iconset · demo</p>
+    <p class="hero__eyebrow">astro-icon-bridge · demo</p>
     <h1 id="page-title">Iconify subset — Material Design Icons</h1>
     <p class="hero__lead">
       This playground installs <code>@iconify-json/mdi</code> but registers <strong>only</strong> the icons
@@ -58,7 +58,7 @@ import "../styles/feature-matrix.css";
       <header class="section__head">
         <h2 id="h-note">Name format</h2>
         <p>
-          If you are used to a <code>mdi[home]</code>-style shorthand elsewhere, the Iconify / astro-iconset
+          If you are used to a <code>mdi[home]</code>-style shorthand elsewhere, the Iconify / astro-icon-bridge
           form is <code>mdi:home</code> (set prefix, colon, icon slug). Browse slugs on
           <a href="https://icon-sets.iconify.design/mdi/" target="_blank" rel="noopener">Iconify · MDI</a>.
         </p>
@@ -67,10 +67,10 @@ import "../styles/feature-matrix.css";
 
     <section class="section" aria-labelledby="h-config-snippet">
       <header class="section__head">
-        <h2 id="h-config-snippet">Relevant <code>icon()</code> snippet</h2>
+        <h2 id="h-config-snippet">Relevant <code>iconBridge()</code> snippet</h2>
         <p>Active in this demo (rest of options unchanged):</p>
       </header>
-      <pre class="config-snippet"><code>{`icon({
+      <pre class="config-snippet"><code>{`iconBridge({
   // …iconDir, iconDirs…
   include: {
     mdi: ["home", "download"],

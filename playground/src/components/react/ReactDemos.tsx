@@ -1,5 +1,5 @@
 /** @jsxImportSource react */
-import Icon from "astro-iconset/react";
+import Icon from "astro-icon-bridge/react";
 // ?icon imports resolved at build time by the Vite plugin
 import iconAdjustment from "../../icons/adjustment.svg?icon";
 import iconFromAssets from "../../assets/import-only.svg?icon";

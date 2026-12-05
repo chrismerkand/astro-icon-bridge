@@ -1,38 +1,49 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import { unified } from '@astrojs/markdown-remark';
 import starlight from '@astrojs/starlight';
 import sitemap from '@astrojs/sitemap';
-import icon from 'astro-iconset';
+import iconBridge from 'astro-icon-bridge';
+import { remarkBasePath } from './plugins/remark-base-path.mjs';
+
+const base = '/astro-icon-bridge';
+const docsUrl = 'https://chrismerkand.github.io';
 
 // https://starlight.astro.build/reference/configuration/
 export default defineConfig({
-  site: 'https://astro-iconset.wingflows.com',
+  site: docsUrl,
+  base,
+  markdown: {
+    processor: unified({
+      remarkPlugins: [[remarkBasePath, { base }]],
+    }),
+  },
   integrations: [
-    icon(),
+    iconBridge(),
     starlight({
-      title: 'Astro Iconset',
+      title: 'Astro Icon Bridge',
       description:
-        'SVG icons for Astro — local files, Iconify, build-time optimization, and optional sprites.',
+        'One icon system. Every framework. Local SVG assets, Iconify collections, Astro components, and framework islands through optimized shared SVG sprites.',
       head: [
-        { tag: 'meta', attrs: { property: 'og:image', content: 'https://astro-iconset.wingflows.com/og-image.png' } },
+        { tag: 'meta', attrs: { property: 'og:image', content: `${docsUrl}${base}/og-image.png` } },
         { tag: 'meta', attrs: { property: 'og:image:width', content: '1200' } },
         { tag: 'meta', attrs: { property: 'og:image:height', content: '630' } },
         { tag: 'meta', attrs: { property: 'og:type', content: 'website' } },
         { tag: 'meta', attrs: { name: 'twitter:card', content: 'summary_large_image' } },
-        { tag: 'meta', attrs: { name: 'twitter:image', content: 'https://astro-iconset.wingflows.com/og-image.png' } },
+        { tag: 'meta', attrs: { name: 'twitter:image', content: `${docsUrl}${base}/og-image.png` } },
         {
           tag: 'script',
           attrs: { type: 'application/ld+json' },
           content: JSON.stringify({
             '@context': 'https://schema.org',
             '@type': 'SoftwareApplication',
-            name: 'astro-iconset',
-            url: 'https://astro-iconset.wingflows.com',
+            name: 'astro-icon-bridge',
+            url: `${docsUrl}${base}/`,
             applicationCategory: 'DeveloperApplication',
             operatingSystem: 'Any',
-            description: 'SVG icons for Astro — local files, Iconify sets, and build-time optimization.',
+            description: 'A unified icon integration for Astro, connecting local SVG assets, Iconify collections, and framework components through optimized shared SVG sprites.',
             license: 'https://opensource.org/licenses/MIT',
-            codeRepository: 'https://github.com/sudeep2003/astro-iconset',
+            codeRepository: 'https://github.com/chrismerkand/astro-icon-bridge',
           }),
         },
       ],
@@ -63,7 +74,7 @@ export default defineConfig({
         {
           icon: 'github',
           label: 'GitHub',
-          href: 'https://github.com/sudeep2003/astro-iconset',
+          href: 'https://github.com/chrismerkand/astro-icon-bridge',
         },
       ],
       sidebar: [

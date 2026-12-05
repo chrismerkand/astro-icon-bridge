@@ -1,15 +1,15 @@
 ---
 title: Deployment & SSR bundles
-description: Optimize Astro Iconset for static and server-rendered deployments.
+description: Optimize Astro Icon Bridge for static and server-rendered deployments.
 ---
 
 import { Aside, Tabs, TabItem } from "@astrojs/starlight/components";
 
-Astro Iconset works with any [Astro deployment target](https://docs.astro.build/en/guides/deploy/). This page covers how rendering mode affects icon resolution and how to keep server bundles small.
+Astro Icon Bridge works with any [Astro deployment target](https://docs.astro.build/en/guides/deploy/). This page covers how rendering mode affects icon resolution and how to keep server bundles small.
 
 ## Rendering modes
 
-Astro supports [three rendering modes](https://docs.astro.build/en/basics/rendering-mode/). Here is how Astro Iconset behaves in each:
+Astro supports [three rendering modes](https://docs.astro.build/en/basics/rendering-mode/). Here is how Astro Icon Bridge behaves in each:
 
 | Mode                            | How icons are resolved                                                             | Bundle concern                                    |
 | ------------------------------- | ---------------------------------------------------------------------------------- | ------------------------------------------------- |
@@ -95,13 +95,13 @@ All routes are server-rendered. Use `include` to limit which Iconify icons ship 
 ```js title="astro.config.mjs"
 import { defineConfig } from "astro/config";
 import vercel from "@astrojs/vercel/serverless";
-import icon from "astro-iconset";
+import iconBridge from "astro-icon-bridge";
 
 export default defineConfig({
   output: "server",
   adapter: vercel(),
   integrations: [
-    icon({
+    iconBridge({
       include: {
         // Only ship the icons your server routes actually render
         mdi: ["account", "home", "menu", "close"],
@@ -126,13 +126,13 @@ Pre-rendered (static) routes resolve icons at build time. Only **server-rendered
 ```js title="astro.config.mjs"
 import { defineConfig } from "astro/config";
 import node from "@astrojs/node";
-import icon from "astro-iconset";
+import iconBridge from "astro-icon-bridge";
 
 export default defineConfig({
   output: "hybrid",
   adapter: node({ mode: "standalone" }),
   integrations: [
-    icon({
+    iconBridge({
       include: {
         mdi: ["account", "logout"],
       },
@@ -148,7 +148,7 @@ Pages that use `export const prerender = true` are built statically — their ic
 The dev server resolves Iconify icons on demand from disk. The production server only serves what was bundled at build time via `include`. If an icon appears in dev but disappears in production, add it to the `include` map.
 
 ```diff title="astro.config.mjs"
-icon({
+iconBridge({
   include: {
 -   mdi: ["account"],
 +   mdi: ["account", "settings"],  // add the missing icon

@@ -1,27 +1,27 @@
 {
-  "name": "root",
+  "name": "astro-icon-bridge-monorepo",
   "private": true,
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "build": "pnpm --filter astro-iconset --filter site run build",
+    "build": "pnpm --filter astro-icon-bridge --filter site run build",
     "dev": "pnpm -r run dev",
-    "test": "pnpm --filter astro-iconset run test",
-    "test:coverage": "pnpm --filter astro-iconset run test:coverage",
+    "test": "pnpm --filter astro-icon-bridge run test",
+    "test:coverage": "pnpm --filter astro-icon-bridge run test:coverage",
     "lint": "prettier --check \"**/*.{js,ts,md,json}\"",
     "format": "prettier --write \"**/*.{js,ts,md,json}\"",
     "version": "changeset version && pnpm install --no-frozen-lockfile --lockfile-only"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/sudeep2003/astro-iconset.git"
+    "url": "git+https://github.com/chrismerkand/astro-icon-bridge.git"
   },
   "keywords": [],
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/sudeep2003/astro-iconset/issues"
+    "url": "https://github.com/chrismerkand/astro-icon-bridge/issues"
   },
-  "homepage": "https://github.com/sudeep2003/astro-iconset#readme",
+  "homepage": "https://github.com/chrismerkand/astro-icon-bridge#readme",
   "engines": {
     "node": ">=22.0.0"
   },

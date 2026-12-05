@@ -1,5 +1,7 @@
 ---
-import { Icon } from "astro-iconset/components";
+import { Icon } from "astro-icon-bridge/components";
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 
 // Decorative floating tiles (desktop gutters). Navigation-themed to echo the
 // "lost / find your way back" idea. Hidden below 64rem where gutters collapse.
@@ -162,11 +164,11 @@ const mobileTiles = [
       </p>
 
       <div class="actions">
-        <a class="cta" href="/">
+        <a class="cta" href={`${base}/`}>
           <Icon name="lucide:arrow-left" is:inline width="15" height="15" />
           Back to home
         </a>
-        <a class="ghost" href="/getting-started/">
+        <a class="ghost" href={`${base}/getting-started/`}>
           Getting started
           <Icon name="lucide:arrow-right" is:inline width="15" height="15" />
         </a>

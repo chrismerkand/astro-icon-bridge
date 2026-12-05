@@ -14,7 +14,7 @@ When you use **`name`**, the root `<svg>` gets **`data-icon="<value>"`**:
 | Local file | `logo`, `logos/astro` | `logo`, `logos/astro` |
 | Iconify | `mdi:account` | `mdi:account` |
 
-When you use **`icon`** (`*.svg?icon`), **`data-icon` is not set** — use a **`class`**, **`id`**, or wrapper element for selectors.
+When you use **`icon`** (`*.svg?icon`), a stable import marker is used instead of the file name: the Astro component sets **`data-icon="import:<hash>"`**, while framework components set **`data-icon="astro-icon-bridge:import"`**. Prefer a **`class`**, **`id`**, or wrapper element for selectors in that case.
 
 <Aside type="tip">
   The attribute name is configurable: set [`dataAttr`](/reference/configuration/#dataattr) to rename it (for example `data-astro-icon`) or to `false` to remove it. Examples here assume the default `data-icon`.
@@ -22,7 +22,7 @@ When you use **`icon`** (`*.svg?icon`), **`data-icon` is not set** — use a **`
 
 ```astro title="src/pages/example.astro"
 ---
-import { Icon } from "astro-iconset/components";
+import { Icon } from "astro-icon-bridge/components";
 ---
 
 <Icon name="annotation" />
@@ -50,7 +50,7 @@ Many SVGs use **`fill="currentColor"`** (or inherit). In that case, CSS **`color
 
 ```astro
 ---
-import { Icon } from "astro-iconset/components";
+import { Icon } from "astro-icon-bridge/components";
 ---
 
 <Icon name="logo" class="text-emerald-600" />
@@ -64,7 +64,7 @@ Use **`size`**, **`width`**, or **`height`** on the component. **`size`** sets b
 
 ```astro
 ---
-import { Icon } from "astro-iconset/components";
+import { Icon } from "astro-icon-bridge/components";
 ---
 
 <Icon name="mdi:account" size={32} />
@@ -94,7 +94,7 @@ Add Tailwind to your Astro project ([Tailwind + Astro](https://docs.astro.build/
 
 ```astro
 ---
-import { Icon } from "astro-iconset/components";
+import { Icon } from "astro-icon-bridge/components";
 ---
 
 <Icon name="logo" class="size-8 text-emerald-600 shrink-0" aria-hidden="true" />
@@ -125,7 +125,7 @@ Rules in **global** CSS files (for example `src/styles/global.css` imported from
 ## Framework islands (React, Vue, Svelte, Preact, Solid)
 
 - **`name`:** `data-icon` is set — you can use **`[data-icon="…"]`** in CSS.
-- **`icon`:** `data-icon` is omitted — prefer **`class` / `className`** (React) or **`class`** (Vue, Svelte, Solid).
+- **`icon`:** `data-icon="astro-icon-bridge:import"` is set — prefer **`class` / `className`** (React) or **`class`** (Vue, Svelte, Solid) for per-icon selectors.
 
 ```tsx
 <Icon name="mdi:home" className="size-6 text-blue-600" />
@@ -144,7 +144,7 @@ Preact uses **`className`** like React. Solid often uses **`class`**.
 
 ```astro
 ---
-import { Icon } from "astro-iconset/components";
+import { Icon } from "astro-icon-bridge/components";
 ---
 
 <button type="button">
@@ -155,5 +155,5 @@ import { Icon } from "astro-iconset/components";
 
 ## Related
 
-- [Components](/guides/components/) — `is:inline`, sprites (Astro only)
-- [Framework islands](/guides/frameworks/) — setup and props for `astro-iconset/react` and other entry points
+- [Components](/guides/components/) — `is:inline`, shared sprites, and framework `isInline`
+- [Framework islands](/guides/frameworks/) — setup and props for `astro-icon-bridge/react` and other entry points
