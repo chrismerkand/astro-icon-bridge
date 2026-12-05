@@ -1,11 +1,11 @@
 ---
 title: Troubleshooting
-description: Solutions to common errors and unexpected behaviour with Astro Iconset.
+description: Solutions to common errors and unexpected behaviour with Astro Icon Bridge.
 ---
 
 import { Aside } from "@astrojs/starlight/components";
 
-This page covers the most common problems and how to fix them. If your issue is not listed here, [open an issue](https://github.com/sudeep2003/astro-iconset/issues) with a minimal reproduction.
+This page covers the most common problems and how to fix them. If your issue is not listed here, [open an issue](https://github.com/chrismerkand/astro-icon-bridge/issues) with a minimal reproduction.
 
 ---
 
@@ -34,7 +34,7 @@ Error: Duplicate icon key "logo" found in merged iconDir directories.
 Two files in different directories passed to `iconDir` (array) share the same name. Rename one file, or use [`iconDirs`](/reference/configuration/#icondirs) with named prefixes so they never collide:
 
 ```js title="astro.config.mjs"
-icon({
+iconBridge({
   iconDirs: {
     brand: "src/brand-icons",
     ui: "src/ui-icons",
@@ -56,7 +56,7 @@ The package ships type definitions for `?icon` imports. Add them to your TypeScr
 
 ```ts title="src/env.d.ts"
 /// <reference types="astro/client" />
-/// <reference types="astro-iconset/svg-icon" />
+/// <reference types="astro-icon-bridge/svg-icon" />
 ```
 
 **Option B — `tsconfig.json` `types` array:**
@@ -64,7 +64,7 @@ The package ships type definitions for `?icon` imports. Add them to your TypeScr
 ```json title="tsconfig.json"
 {
   "compilerOptions": {
-    "types": ["astro-iconset/svg-icon"]
+    "types": ["astro-icon-bridge/svg-icon"]
   }
 }
 ```
@@ -80,7 +80,7 @@ After adding the reference, restart your TypeScript server (`Ctrl+Shift+P → Ty
 Passing both props at the same time is not supported. `icon` takes priority and the `name` value is ignored. In dev mode a console warning is logged:
 
 ```
-[astro-iconset] Use either "name" or "icon", not both. "icon" takes priority.
+[astro-icon-bridge] Use either "name" or "icon", not both. "icon" takes priority.
 ```
 
 The Astro `Icon` component goes further and throws a hard build error:
@@ -107,7 +107,7 @@ Error: Use either "name" or "icon", not both.
 `size` is a shorthand that sets both `width` and `height` when neither is explicitly provided. If you also pass `width` or `height`, those explicit values take priority and `size` is used only as a fallback for the axis that was left unset. A dev-mode console warning is logged:
 
 ```
-[astro-iconset] Use either "size" or "width"/"height", not both. "width"/"height" takes priority.
+[astro-icon-bridge] Use either "size" or "width"/"height", not both. "width"/"height" takes priority.
 ```
 
 **Fix:** Use one or the other, not both.
@@ -159,7 +159,7 @@ Or in CSS:
 The source SVG uses a hard-coded fill value instead of `currentColor`. Fix this with an SVGO plugin:
 
 ```js title="astro.config.mjs"
-icon({
+iconBridge({
   svgoOptions: {
     plugins: [
       {
@@ -195,15 +195,15 @@ Or force inline rendering for that icon with `is:inline` to skip the sprite enti
 
 ## Framework islands
 
-### Icon from `astro-iconset/components` does not work inside a `.tsx` / `.vue` / `.svelte` file
+### Icon from `astro-icon-bridge/components` does not work inside a `.tsx` / `.vue` / `.svelte` file
 
 The Astro `Icon` component only works in `.astro` files. Use the framework-specific entry instead:
 
 ```tsx
-import Icon from "astro-iconset/react"; // React / Preact
-import { Icon } from "astro-iconset/vue"; // Vue
-import Icon from "astro-iconset/svelte"; // Svelte
-import Icon from "astro-iconset/solid"; // Solid
+import Icon from "astro-icon-bridge/react"; // React / Preact
+import { Icon } from "astro-icon-bridge/vue"; // Vue
+import Icon from "astro-icon-bridge/svelte"; // Svelte
+import Icon from "astro-icon-bridge/solid"; // Solid
 ```
 
 See [Framework islands](/guides/frameworks/) for full setup.
@@ -225,7 +225,7 @@ Framework icons render as **inline SVG** — there is no hydration problem in th
 Every installed `@iconify-json/*` package is included by default. Configure `include` to ship only what your server routes actually use:
 
 ```js title="astro.config.mjs"
-icon({
+iconBridge({
   include: {
     mdi: ["account", "home", "menu"],
   },
@@ -243,5 +243,5 @@ This usually means the icons are not listed in `include`. The dev server resolve
 ## Still stuck?
 
 - Check the [Configuration reference](/reference/configuration/) for option names and defaults.
-- Search [existing issues](https://github.com/sudeep2003/astro-iconset/issues) — the problem may already be answered.
-- [Open a new issue](https://github.com/sudeep2003/astro-iconset/issues/new) with your `astro.config.mjs`, the `name` value you used, and the error message or unexpected output.
+- Search [existing issues](https://github.com/chrismerkand/astro-icon-bridge/issues) — the problem may already be answered.
+- [Open a new issue](https://github.com/chrismerkand/astro-icon-bridge/issues/new) with your `astro.config.mjs`, the `name` value you used, and the error message or unexpected output.

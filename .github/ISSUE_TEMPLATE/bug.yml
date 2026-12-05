@@ -9,16 +9,16 @@ body:
         ##  Quick Checklist
         Thank you for taking the time to file a bug report! Please fill out this form as completely as possible.
 
-        ✅ I am using the **latest version of Astro Icon**.
-        ✅ Astro Icon has been added to my `astro.config.mjs` file as an `integration`.
+        ✅ I am using the **latest version of Astro Icon Bridge**.
+        ✅ Astro Icon Bridge has been added to my `astro.config.mjs` file as an `integration`.
         ✅ I have installed the corresponding `@iconify-json/*` packages.
         ✅ I am using the **latest version of Astro** and all plugins.
-        ✅ I am using a version of Node that Astro supports (`>=18.14.1`)
+        ✅ I am using a version of Node that Astro supports (`>=22.0.0`)
   - type: input
-    id: astro-icon
+    id: astro-icon-bridge
     attributes:
-      label: What version of `astro-icon` are you using?
-      placeholder: v1.0.0
+      label: What version of `astro-icon-bridge` are you using?
+      placeholder: v0.1.0
   - type: textarea
     id: astro-info
     attributes:

@@ -1,6 +1,6 @@
 # Documentation site
 
-[Starlight](https://starlight.astro.build) site for **Astro Iconset**: guides and reference for the `astro-iconset` package. Content lives under **`src/content/docs/`** as `.md`/`.mdx` files; navigation and branding are set in **`astro.config.mjs`**.
+[Starlight](https://starlight.astro.build) site for **Astro Icon Bridge**: guides and reference for the `astro-icon-bridge` package. Content lives under **`src/content/docs/`** as `.md`/`.mdx` files; navigation and branding are set in **`astro.config.mjs`**.
 
 ## Commands
 
@@ -22,16 +22,16 @@ Or run the same `dev`, `build`, and `preview` scripts from **`site/`**. The dev 
 
 ## Layout
 
-| Path | Role |
-| --- | --- |
-| `src/content/docs/` | Documentation pages and nested sections (`guides/`, `reference/`, etc.) |
-| `src/content.config.ts` | Content collection config for Starlight |
-| `public/` | Static assets (for example favicons) |
-| `astro.config.mjs` | Starlight integration: title, sidebar, social links |
+| Path                    | Role                                                                    |
+| ----------------------- | ----------------------------------------------------------------------- |
+| `src/content/docs/`     | Documentation pages and nested sections (`guides/`, `reference/`, etc.) |
+| `src/content.config.ts` | Content collection config for Starlight                                 |
+| `public/`               | Static assets (for example favicons)                                    |
+| `astro.config.mjs`      | Starlight integration: title, sidebar, social links                     |
 
 ## Related
 
-- Package source and npm-focused docs: [`packages/astro-iconset`](../packages/astro-iconset/README.md)
+- Package source and npm-focused docs: [`packages/astro-icon-bridge`](../packages/astro-icon-bridge/README.md)
 - Monorepo overview: [root `README.md`](../README.md)
 
 For Starlight-specific topics (frontmatter, custom components, sidebar patterns), see the [Starlight documentation](https://starlight.astro.build/).

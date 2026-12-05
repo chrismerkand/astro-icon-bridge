@@ -11,7 +11,7 @@ Use **either** `name` (registry) **or** `icon` (imported data) — not both.
 
 ```astro
 ---
-import { Icon } from "astro-iconset/components";
+import { Icon } from "astro-icon-bridge/components";
 import logo from "../assets/logo.svg?icon";
 ---
 
@@ -38,7 +38,7 @@ The package ships type definitions for `*.svg?icon` imports. Add them using **on
 
 ```ts title="src/env.d.ts"
 /// <reference types="astro/client" />
-/// <reference types="astro-iconset/svg-icon" />
+/// <reference types="astro-icon-bridge/svg-icon" />
 ```
 
 **Option B — `tsconfig.json` `types` array:**
@@ -46,7 +46,7 @@ The package ships type definitions for `*.svg?icon` imports. Add them using **on
 ```json title="tsconfig.json"
 {
   "compilerOptions": {
-    "types": ["astro-iconset/svg-icon"]
+    "types": ["astro-icon-bridge/svg-icon"]
   }
 }
 ```

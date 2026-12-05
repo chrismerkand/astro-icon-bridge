@@ -1,17 +1,17 @@
 # Playground
 
-An Astro app in this monorepo that exercises **`astro-iconset`** (`packages/astro-iconset`). Use it to manually verify local icons, Iconify sets, `*.svg?icon` imports, sprite versus inline output, sizing, accessibility props, and the framework-specific `Icon` wrappers.
+An Astro app in this monorepo that exercises **`astro-icon-bridge`** (`packages/astro-icon-bridge`). Use it to manually verify local icons, Iconify sets, `*.svg?icon` imports, sprite versus inline output, sizing, accessibility props, and the framework-specific `Icon` wrappers.
 
 The integration is configured in **`astro.config.mjs`**: merged `iconDir` folders, named `iconDirs` (`brand:`, `ui:`), and the usual Astro + Vite setup (including Tailwind CSS v4). Change that file when you want to test different integration options.
 
 ## Routes
 
-| Path | Purpose |
-| --- | --- |
-| `/` | Feature matrix: `name`, `icon`, Iconify, sprite vs inline, sizing, a11y, Tailwind (`src/pages/index.astro`) |
-| `/local-icons/` | `iconDir` / `iconDirs` behavior and config reference (`src/pages/local-icons.astro`) |
-| `/map/` | Repeated Iconify icons to inspect sprite `<symbol>` / `<use>` reuse (`src/pages/map.astro`) |
-| `/react/`, `/vue/`, `/svelte/`, `/solid/`, `/preact/` | `Icon` from `astro-iconset/react` (and the matching framework entry) inside islands |
+| Path                                                  | Purpose                                                                                                     |
+| ----------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `/`                                                   | Feature matrix: `name`, `icon`, Iconify, sprite vs inline, sizing, a11y, Tailwind (`src/pages/index.astro`) |
+| `/local-icons/`                                       | `iconDir` / `iconDirs` behavior and config reference (`src/pages/local-icons.astro`)                        |
+| `/map/`                                               | Repeated Iconify icons to inspect sprite `<symbol>` / `<use>` reuse (`src/pages/map.astro`)                 |
+| `/react/`, `/vue/`, `/svelte/`, `/solid/`, `/preact/` | `Icon` from `astro-icon-bridge/react` (and the matching framework entry) inside islands                     |
 
 ## Commands
 
@@ -40,4 +40,4 @@ The dev server prints the local URL (Astro’s default is usually `http://localh
 - **`src/icons/`**, **`src/extra-icons/`**, **`src/brand-icons/`**, **`src/ui-icons/`** — Local SVGs used by the integration config and demos.
 - **`src/assets/`** — Assets such as `import-only.svg` for `?icon` imports outside scanned directories.
 
-Package behavior and options are documented in [`packages/astro-iconset/README.md`](../packages/astro-iconset/README.md).
+Package behavior and options are documented in [`packages/astro-icon-bridge/README.md`](../packages/astro-icon-bridge/README.md).

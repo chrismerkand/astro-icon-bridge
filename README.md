@@ -1,32 +1,38 @@
-# Astro Iconset
+# Astro Icon Bridge
 
-[![npm version](https://img.shields.io/npm/v/astro-iconset?color=blue)](https://www.npmjs.com/package/astro-iconset)
-[![npm downloads](https://img.shields.io/npm/dm/astro-iconset)](https://www.npmjs.com/package/astro-iconset)
-[![license](https://img.shields.io/npm/l/astro-iconset)](./LICENSE)
+**One icon system. Every framework.**
 
-[Astro](https://astro.build) integration for SVG icons: local files, [Iconify](https://iconify.design) collections. Icons are optimized at build time, repeated uses can share a sprite, and the package ships no extra runtime to the browser.
+Astro Icon Bridge is a unified icon integration for Astro that connects
+local SVG assets, Iconify collections, Astro components, and framework
+islands through optimized shared SVG sprites.
+
+[![npm version](https://img.shields.io/npm/v/astro-icon-bridge?color=blue)](https://www.npmjs.com/package/astro-icon-bridge)
+[![npm downloads](https://img.shields.io/npm/dm/astro-icon-bridge)](https://www.npmjs.com/package/astro-icon-bridge)
+[![license](https://img.shields.io/npm/l/astro-icon-bridge)](./LICENSE)
+
+Icons are optimized at build time, repeated uses share a sprite, and the package ships no extra runtime to the browser.
 
 **Install in an Astro project**
 
 ```sh
-pnpm add astro-iconset
+pnpm add astro-icon-bridge
 ```
 
-Full setup, configuration, and API details are in the [**package README**](./packages/astro-iconset/README.md).
+Full setup, configuration, and API details are in the [**package README**](./packages/astro-icon-bridge/README.md).
 
 ---
 
 ## This repository
 
-A **pnpm workspace** with the published npm package, a manual test app, and documentation site sources.
+A **pnpm workspace** with the npm package, a manual test app, and documentation site sources.
 
-| Path | Role |
-| --- | --- |
-| [`packages/astro-iconset`](./packages/astro-iconset/) | npm package `astro-iconset` |
-| [`playground/`](./playground/) | Astro app used to exercise the integration ([playground README](./playground/README.md)) |
-| [`site/`](./site/) | [Starlight](https://starlight.astro.build) docs site (private package in this repo) |
+| Path                                                          | Role                                                                                     |
+| ------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| [`packages/astro-icon-bridge`](./packages/astro-icon-bridge/) | npm package `astro-icon-bridge`                                                          |
+| [`playground/`](./playground/)                                | Astro app used to exercise the integration ([playground README](./playground/README.md)) |
+| [`site/`](./site/)                                            | [Starlight](https://starlight.astro.build) docs site (private package in this repo)      |
 
-**Repository:** [github.com/sudeep2003/astro-iconset](https://github.com/sudeep2003/astro-iconset) · **Issues:** [github.com/sudeep2003/astro-iconset/issues](https://github.com/sudeep2003/astro-iconset/issues)
+**Repository:** [github.com/chrismerkand/astro-icon-bridge](https://github.com/chrismerkand/astro-icon-bridge) · **Issues:** [github.com/chrismerkand/astro-icon-bridge/issues](https://github.com/chrismerkand/astro-icon-bridge/issues)
 
 ## Developing locally
 
@@ -60,7 +66,7 @@ pnpm build
 npm run build
 ```
 
-The root script runs filtered builds for `astro-iconset` and `site`; it invokes **pnpm** internally, so [pnpm](https://pnpm.io) must be available on your `PATH`.
+The root script runs filtered builds for `astro-icon-bridge` and `site`; it invokes **pnpm** internally, so [pnpm](https://pnpm.io) must be available on your `PATH`.
 
 Formatting:
 
@@ -72,6 +78,18 @@ pnpm format
 pnpm lint
 ```
 
+## Origin
+
+Astro Icon Bridge originated from
+[sudeep2003/astro-iconset](https://github.com/sudeep2003/astro-iconset).
+
+The original project is distributed under the MIT License.
+
+Astro Icon Bridge is independently maintained and developed
+under its own roadmap and release cycle.
+
+Original copyright and license notices are preserved. See [`NOTICE`](./NOTICE).
+
 ## License
 
-MIT — see the repository files and [`packages/astro-iconset/package.json`](./packages/astro-iconset/package.json).
+MIT — see [`LICENSE`](./LICENSE) and [`packages/astro-icon-bridge/package.json`](./packages/astro-icon-bridge/package.json).

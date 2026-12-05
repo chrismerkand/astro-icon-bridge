@@ -1,5 +1,5 @@
 /** @jsxImportSource preact */
-import Icon from "astro-iconset/preact";
+import Icon from "astro-icon-bridge/preact";
 import iconAdjustment from "../../icons/adjustment.svg?icon";
 import iconFromAssets from "../../assets/import-only.svg?icon";
 

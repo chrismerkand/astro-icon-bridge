@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import Icon from "astro-iconset/vue";
+import Icon from "astro-icon-bridge/vue";
 import iconAdjustment from "../icons/adjustment.svg?icon";
 import iconFromAssets from "../assets/import-only.svg?icon";
 

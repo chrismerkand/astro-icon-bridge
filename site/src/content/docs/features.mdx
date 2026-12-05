@@ -1,11 +1,11 @@
 ---
 title: Features
-description: Everything Astro Iconset can do — local SVGs, Iconify, framework islands, sprites, SVGO, and more.
+description: Everything Astro Icon Bridge can do — local SVGs, Iconify, framework islands, sprites, SVGO, and more.
 ---
 
 import { Card, CardGrid, Aside, Tabs, TabItem } from '@astrojs/starlight/components';
 
-Astro Iconset is a **build-time SVG icon integration** for Astro. Icons are resolved, optimized, and inlined at build time — there is no client-side icon runtime shipped to the browser.
+Astro Icon Bridge is a **build-time SVG icon integration** for Astro. Icons are resolved, optimized, and inlined at build time — there is no client-side icon runtime shipped to the browser.
 
 ## Feature overview
 
@@ -17,7 +17,7 @@ Astro Iconset is a **build-time SVG icon integration** for Astro. Icons are reso
     Install any `@iconify-json/*` package and use `set:icon-name` in the `name` prop. Thousands of open-source sets available on [Iconify](https://iconify.design/).
   </Card>
   <Card title="Framework islands" icon="laptop">
-    Use `Icon` inside React, Vue, Svelte, Preact, or Solid components — import from `astro-iconset/react`, `/vue`, `/svelte`, `/preact`, or `/solid`.
+    Use `Icon` inside React, Vue, Svelte, Preact, or Solid components — import from `astro-icon-bridge/react`, `/vue`, `/svelte`, `/preact`, or `/solid`.
   </Card>
   <Card title="SVG imports (?icon)" icon="add-document">
     Import any `.svg` file as icon data with `?icon` and pass it to `icon={…}`. Useful for one-off SVGs outside a shared icon directory.
@@ -44,7 +44,7 @@ Place `.svg` files anywhere under your configured icon directory (`src/icons/` b
 
 ```astro
 ---
-import { Icon } from "astro-iconset/components";
+import { Icon } from "astro-icon-bridge/components";
 ---
 
 <Icon name="logo" />
@@ -93,15 +93,15 @@ Browse available sets on [Iconify Icon Sets](https://icon-sets.iconify.design/) 
 
 ## Framework islands
 
-The `Icon` from `astro-iconset/components` is an Astro component — it only works in `.astro` files. For icons inside React, Vue, Svelte, Preact, or Solid components, import from the matching subpath:
+The `Icon` from `astro-icon-bridge/components` is an Astro component — it only works in `.astro` files. For icons inside React, Vue, Svelte, Preact, or Solid components, import from the matching subpath:
 
 | Framework | Import |
 | --- | --- |
-| React | `import Icon from "astro-iconset/react"` |
-| Vue | `import { Icon } from "astro-iconset/vue"` |
-| Svelte | `import Icon from "astro-iconset/svelte"` |
-| Preact | `import Icon from "astro-iconset/preact"` |
-| Solid | `import Icon from "astro-iconset/solid"` |
+| React | `import Icon from "astro-icon-bridge/react"` |
+| Vue | `import { Icon } from "astro-icon-bridge/vue"` |
+| Svelte | `import Icon from "astro-icon-bridge/svelte"` |
+| Preact | `import Icon from "astro-icon-bridge/preact"` |
+| Solid | `import Icon from "astro-icon-bridge/solid"` |
 
 See [Framework islands](/guides/frameworks/) for usage examples and notes on multi-JSX-framework projects.
 
@@ -113,7 +113,7 @@ Import a single `.svg` file as Iconify-compatible icon data using the `?icon` qu
 
 ```astro
 ---
-import { Icon } from "astro-iconset/components";
+import { Icon } from "astro-icon-bridge/components";
 import mark from "../assets/mark.svg?icon";
 ---
 
@@ -128,7 +128,9 @@ The same `icon` prop works in framework adapters too. See [SVG imports](/guides/
 
 When the same icon is used more than once on a page, the first render emits a `<symbol>` in a hidden `<svg>`, and subsequent renders emit a `<use>` referencing it. This reduces HTML size on icon-heavy pages without any configuration.
 
-Set `is:inline` on an `Icon` to bypass the sprite and render a full inline `<svg>` instead.
+The same sprite system covers Astro components and framework islands. Framework components register missing symbols in the shared `#icon-sprite` element on the client and emit a fallback symbol during SSR, so repeated icons stay deduplicated across frameworks.
+
+Set `is:inline` on the Astro `Icon` — or `isInline` on a framework component — to bypass the sprite and render a full inline `<svg>` instead.
 
 ---
 
@@ -139,7 +141,7 @@ All local `.svg` files pass through [SVGO](https://github.com/svg/svgo) at build
 Override or extend SVGO behavior with `svgoOptions`:
 
 ```js title="astro.config.mjs"
-icon({
+iconBridge({
   svgoOptions: {
     multipass: true,
     plugins: [{ name: "preset-default" }],
@@ -156,7 +158,7 @@ See the [configuration reference](/reference/configuration/#svgooptions) for the
 Use `iconDirs` to map named prefixes to separate directories:
 
 ```js title="astro.config.mjs"
-icon({
+iconBridge({
   iconDirs: {
     brand: "src/brand-icons",
     flags: "src/flag-icons",
@@ -197,7 +199,7 @@ See [CSS & styling](/guides/styling/) for more patterns.
 When `output` is `server` or `hybrid`, all icons from every installed Iconify set may be pulled into the server bundle by default. Use `include` to restrict this:
 
 ```js title="astro.config.mjs"
-icon({
+iconBridge({
   include: {
     mdi: ["account", "account-plus", "home"],
   },
@@ -212,7 +214,7 @@ See [Deployment & SSR bundles](/guides/deployment/) and the [`include` reference
 
 Both packages integrate SVG icons into Astro. The table below shows the key differences:
 
-| Feature | astro-iconset | astro-icon |
+| Feature | astro-icon-bridge | astro-icon |
 | --- | :---: | :---: |
 | Local SVG files | ✓ | ✓ |
 | Iconify sets (`@iconify-json/*`) | ✓ | ✓ |

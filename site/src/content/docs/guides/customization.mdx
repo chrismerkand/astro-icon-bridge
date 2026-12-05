@@ -1,6 +1,6 @@
 ---
 title: Local & Iconify icons
-description: Use local SVG files and Iconify icon sets with Astro Iconset.
+description: Use local SVG files and Iconify icon sets with Astro Icon Bridge.
 ---
 
 import { Tabs, TabItem, Aside, FileTree } from "@astrojs/starlight/components";
@@ -33,7 +33,7 @@ The `name` prop maps directly to the relative path without `.svg`:
 
 ```astro
 ---
-import { Icon } from "astro-iconset/components";
+import { Icon } from "astro-icon-bridge/components";
 ---
 
 <Icon name="logo" />
@@ -70,7 +70,7 @@ Pass an array to `iconDir` to merge several folders into one **flat** namespace.
 | `src/extra-icons/badge.svg` | `"badge"` |
 
 ```js title="astro.config.mjs"
-icon({
+iconBridge({
   iconDir: ["src/icons", "src/extra-icons"],
 });
 ```
@@ -104,7 +104,7 @@ Same file name in two folders is fine — the prefix keeps them distinct (`brand
 | `src/ui-icons/close.svg` | `"ui:close"` |
 
 ```js title="astro.config.mjs"
-icon({
+iconBridge({
   iconDirs: {
     brand: "src/brand-icons",
     ui: "src/ui-icons",
@@ -167,7 +167,7 @@ yarn add @iconify-json/mdi
 
 ```astro
 ---
-import { Icon } from "astro-iconset/components";
+import { Icon } from "astro-icon-bridge/components";
 ---
 
 <Icon name="mdi:account" />

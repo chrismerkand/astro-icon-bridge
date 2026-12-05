@@ -61,7 +61,7 @@
     font-weight="700"
     letter-spacing="-2"
     fill="#f1f5f9"
-  >Astro Iconset</text>
+  >Astro Icon Bridge</text>
 
   <!-- Tagline -->
   <text
@@ -71,7 +71,7 @@
     font-weight="400"
     fill="#94a3b8"
     letter-spacing="0.5"
-  >SVG icons for Astro — local files, Iconify, build-time optimization</text>
+  >One icon system. Every framework.</text>
 
   <!-- Pill tags -->
   <g font-family="ui-monospace, 'Cascadia Code', monospace" font-size="20" font-weight="500">
@@ -99,7 +99,7 @@
     font-size="22"
     fill="#475569"
     letter-spacing="0.5"
-  >astro-iconset.wingflows.com</text>
+  >chrismerkand.github.io/astro-icon-bridge</text>
 
   <!-- Star / sparkle icon bottom-right -->
   <g transform="translate(1080, 555)" fill="#818cf8" opacity="0.5">

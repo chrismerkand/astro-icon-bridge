@@ -1,5 +1,7 @@
 ---
-import { Icon } from 'astro-iconset/components';
+import { Icon } from 'astro-icon-bridge/components';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 const features = [
 	{
@@ -16,7 +18,7 @@ const features = [
 	},
 	{
 		title: 'Framework islands',
-		desc: 'astro-iconset/react, /vue, /svelte, /preact, and /solid for icons inside framework components, not only .astro files.',
+		desc: 'astro-icon-bridge/react, /vue, /svelte, /preact, and /solid for icons inside framework components, not only .astro files.',
 		icon: 'lucide:blocks',
 		href: '/guides/frameworks/',
 	},
@@ -118,13 +120,13 @@ const mobileTiles = [
 				optimized at build time. Nothing shipped to the browser.
 			</p>
 			<div class="actions">
-				<a class="cta" href="/getting-started/">
+				<a class="cta" href={`${base}/getting-started/`}>
 					Get started
 					<Icon name="lucide:arrow-right" is:inline width="15" height="15" />
 				</a>
-				<button class="copy-btn" type="button" data-copy="npx astro add astro-iconset" aria-label="Copy install command">
+				<button class="copy-btn" type="button" data-copy="npx astro add astro-icon-bridge" aria-label="Copy install command">
 					<span class="prompt">$</span>
-					<span class="cmd-label">npx astro add astro-iconset</span>
+					<span class="cmd-label">npx astro add astro-icon-bridge</span>
 					<span class="copy-swap">
 						<Icon name="lucide:copy" is:inline width="14" height="14" />
 						<Icon name="lucide:check" is:inline width="14" height="14" />
@@ -148,14 +150,14 @@ const mobileTiles = [
 			<h2>One component, every icon source</h2>
 			<p>
 				Icons are resolved, deduplicated, and optimized when you build — not loaded from a
-				client-side icon pack. <a href="/features/">Features</a> has examples, comparisons, and deep
+				client-side icon pack. <a href={`${base}/features/`}>Features</a> has examples, comparisons, and deep
 				dives.
 			</p>
 		</div>
 		<div class="feature-grid">
 			{
 				features.map((f) => (
-					<a class="card" href={f.href}>
+					<a class="card" href={`${base}${f.href}`}>
 						<span class="card-icon">
 							<Icon name={f.icon} is:inline width="20" height="20" />
 						</span>
@@ -177,8 +179,8 @@ const mobileTiles = [
 				<code>Icon</code> component. Repeated icons become sprites automatically.
 			</p>
 			<div class="teaser-links">
-				<a href="/getting-started/">Getting started →</a>
-				<a href="/reference/configuration/">Configuration →</a>
+				<a href={`${base}/getting-started/`}>Getting started →</a>
+				<a href={`${base}/reference/configuration/`}>Configuration →</a>
 			</div>
 		</div>
 		<figure class="code-card">
@@ -188,7 +190,7 @@ const mobileTiles = [
 				<span class="tl tl-g"></span>
 				<span class="filename">src/pages/index.astro</span>
 			</figcaption><pre><code><span class="cm">---</span>
-<span class="kw">import</span> {'{'} Icon {'}'} <span class="kw">from</span> <span class="str">"astro-iconset/components"</span>;
+<span class="kw">import</span> {'{'} Icon {'}'} <span class="kw">from</span> <span class="str">"astro-icon-bridge/components"</span>;
 <span class="kw">import</span> logo <span class="kw">from</span> <span class="str">"../assets/logo.svg?icon"</span>;
 <span class="cm">---</span>
 

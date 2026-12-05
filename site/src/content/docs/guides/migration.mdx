@@ -1,11 +1,21 @@
 ---
 title: Migration notes
-description: How the current Astro Iconset integration works and what to adjust when upgrading.
+description: How the current Astro Icon Bridge integration works and what to adjust when upgrading.
 ---
 
 import { Tabs, TabItem } from '@astrojs/starlight/components';
 
-The integration is **registered in `astro.config.mjs`**, ships an `Icon` component from **`astro-iconset/components`**, and loads Iconify data from **`@iconify-json/*`** packages you install. When you upgrade, follow the [changelog](https://github.com/sudeep2003/astro-iconset/blob/main/packages/astro-iconset/CHANGELOG.md) and the notes below.
+The integration is **registered in `astro.config.mjs`**, ships an `Icon` component from **`astro-icon-bridge/components`**, and loads Iconify data from **`@iconify-json/*`** packages you install. When you upgrade, follow the [changelog](https://github.com/chrismerkand/astro-icon-bridge/blob/main/packages/astro-icon-bridge/CHANGELOG.md) and the notes below.
+
+## Upgrading from `astro-iconset`
+
+Version `0.1.0` establishes the independent package identity:
+
+- Replace the dependency and imports: `astro-iconset` → `astro-icon-bridge`.
+- The exported options type is now `IconBridgeOptions` (previously `IntegrationOptions`).
+- The generated virtual module is now `virtual:astro-icon-bridge`.
+- Imported `?icon` SVGs now use the `astro-icon-bridge:import` marker in framework components.
+- Framework `Icon` components now support the shared sprite system and the `isInline` prop.
 
 ## Stay up to date
 
@@ -13,21 +23,21 @@ The integration is **registered in `astro.config.mjs`**, ships an `Icon` compone
 <TabItem label="npm">
 
 ```sh
-npm install astro-iconset@latest
+npm install astro-icon-bridge@latest
 ```
 
 </TabItem>
 <TabItem label="pnpm">
 
 ```sh
-pnpm add astro-iconset@latest
+pnpm add astro-icon-bridge@latest
 ```
 
 </TabItem>
 <TabItem label="Yarn">
 
 ```sh
-yarn add astro-iconset@latest
+yarn add astro-icon-bridge@latest
 ```
 
 </TabItem>
@@ -39,10 +49,10 @@ Register the integration in your Astro config:
 
 ```js title="astro.config.mjs"
 import { defineConfig } from "astro/config";
-import icon from "astro-iconset";
+import iconBridge from "astro-icon-bridge";
 
 export default defineConfig({
-  integrations: [icon()],
+  integrations: [iconBridge()],
 });
 ```
 
@@ -50,7 +60,7 @@ Import the component from the **`/components`** subpath:
 
 ```astro
 ---
-import { Icon } from "astro-iconset/components";
+import { Icon } from "astro-icon-bridge/components";
 ---
 ```
 
