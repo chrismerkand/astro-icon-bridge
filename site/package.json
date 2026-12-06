@@ -21,7 +21,7 @@
     "astro-icon-bridge": "workspace:*"
   },
   "devDependencies": {
-    "@astrojs/markdown-remark": "^7.2.1",
-    "@iconify-json/lucide": "^1.2.116"
+    "@astrojs/markdown-remark": "^7.3.10",
+    "@iconify-json/lucide": "^1.2.163"
   }
 }
