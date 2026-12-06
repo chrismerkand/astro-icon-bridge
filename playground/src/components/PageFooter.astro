@@ -1,5 +1,5 @@
 ---
-type Page = "index" | "react" | "vue" | "svelte" | "preact" | "solid" | "map" | "local-icons" | "iconify-subset";
+type Page = "index" | "react" | "vue" | "svelte" | "preact" | "solid" | "map" | "local-icons" | "iconify-subset" | "unocss";
 
 interface Props {
   current: Page;
@@ -17,6 +17,7 @@ const pages: { id: Page; label: string; href: string; desc: string }[] = [
   { id: "map",         label: "Sprite stress",   href: "/map/",         desc: "Symbol deduplication" },
   { id: "local-icons", label: "Local icon dirs", href: "/local-icons/", desc: "iconDir & iconDirs" },
   { id: "iconify-subset", label: "Iconify subset", href: "/iconify-subset/", desc: "include · mdi:home & mdi:download" },
+  { id: "unocss",      label: "UnoCSS",          href: "/unocss/",      desc: "class utilities on the same Icon" },
 ];
 ---
 

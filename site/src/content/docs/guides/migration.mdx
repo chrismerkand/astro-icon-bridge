@@ -76,7 +76,7 @@ Icons expose a **`data-icon`** attribute for CSS. Use `[data-icon]` and `[data-i
 
 ## Sprites
 
-Repeated uses of the same icon on a page can share an optimized sprite. You do **not** need a separate “sprite provider” wrapper — the `Icon` component handles this when rendering.
+Every non-inline icon renders as a `<symbol>` / `<use>` pair, and repeated uses share one symbol. You do **not** need a separate “sprite provider” wrapper — the `Icon` component handles this when rendering. Use `is:inline` (Astro) or `isInline` (framework components) to render a full inline `<svg>` instead.
 
 ## SVGO
 
@@ -84,4 +84,4 @@ Local SVG optimization is configured on the integration with **`svgoOptions`**, 
 
 ## Server bundles
 
-For **`server`** or **`hybrid`** output, use the **`include`** option so only the Iconify icons you need are bundled into server code. See [Deployment](/guides/deployment/) and [Configuration](/reference/configuration/).
+For **`server`** output (or `hybrid` in Astro 5 and earlier), use the **`include`** option so only the Iconify icons you need are loaded and bundled. `include` also filters static builds. See [Deployment](/guides/deployment/) and [Configuration](/reference/configuration/).

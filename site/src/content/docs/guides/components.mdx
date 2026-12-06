@@ -19,7 +19,7 @@ import { Icon } from "astro-icon-bridge/components";
 <Icon name="logo" />
 ```
 
-Rendering happens on the **server**; there is no client-side icon runtime.
+The Astro `Icon` renders on the **server**. Static pages do not ship an icon runtime; the integration only injects a small sprite-relocation helper in dev and server output.
 
 ### Props
 
@@ -54,7 +54,7 @@ When `size` and `width`/`height` are both provided, the explicit `width`/`height
 
 ### Sprites and `is:inline`
 
-By default, the first use of an icon on a page can emit a **`<symbol>`** and later uses reference it with **`<use>`**, which keeps HTML smaller when the same icon repeats.
+By default, every non-inline icon renders as a **`<symbol>`** + **`<use>`** pair. The first use of a given icon on a page emits the symbol; later uses reference the same symbol. This also applies when the icon appears only once — use `is:inline` if you want a plain inline `<svg>` instead.
 
 **Sprite output** (default — two uses of `"logo"` on one page):
 
@@ -72,7 +72,7 @@ By default, the first use of an icon on a page can emit a **`<symbol>`** and lat
 </svg>
 ```
 
-On static builds the symbols are collected into `<svg id="icon-sprite">` after `<body>`. In dev SSR a small inline script performs the same move at runtime.
+On static builds the symbols are collected into `<svg id="icon-sprite">` after `<body>`. In dev SSR and server output, a small inline script performs the same move at runtime.
 
 **Inline output** (`is:inline` — always a full copy of the SVG):
 
@@ -85,11 +85,11 @@ On static builds the symbols are collected into `<svg id="icon-sprite">` after `
 Set **`is:inline`** when:
 
 - the icon only appears once on a page and you want a simpler DOM
-- you need to directly style inner SVG elements (paths, circles) with scoped CSS without `:global(…)`
+- you need the SVG contents in the light DOM so CSS can target inner elements (paths, circles); you may still need `:global(…)` in Astro scoped styles
 - you are generating static HTML where the `<symbol>` reference would be split across chunks
 
 <Aside type="tip">
-  Framework-specific `Icon` wrappers (React, Vue, Svelte, Preact, Solid) use the same shared sprite system. On the server they emit a fallback `<symbol>`; on the client they register the symbol in `#icon-sprite` before rendering a `<use>`. Pass `isInline` to opt a framework icon out of sprite rendering.
+  Framework-specific `Icon` wrappers (React, Vue, Svelte, Preact, Solid) use the same shared sprite system. On the server they emit a fallback `<symbol>` inside the rendered `<svg>`; on the client they register the symbol in `#icon-sprite` before rendering a `<use>`. Pass `isInline` to opt a framework icon out of sprite rendering.
 </Aside>
 
 ### Example: `name` and Iconify

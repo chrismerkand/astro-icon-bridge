@@ -35,7 +35,7 @@ The **`astro-icon-bridge/components`** `Icon` is an Astro component: it only wor
 ## How framework `Icon` differs from Astro `Icon`
 
 - Framework wrappers use the **same shared sprite system** as the Astro `Icon`. Symbol IDs are deterministic: `icon:<set>:<name>` for registry icons and `icon:import:<hash>` for `?icon` imports.
-- During SSR, each icon emits a fallback `<symbol>` next to its `<svg>` so the page renders without JavaScript. On the client, the component registers the symbol in the shared `#icon-sprite` element and renders a `<use>` reference.
+- During SSR, each icon emits a fallback `<symbol>` inside the rendered `<svg>` so the page renders without JavaScript. On the client, the component registers the symbol in the shared `#icon-sprite` element and renders a `<use>` reference.
 - Pass **`isInline`** to render a full inline `<svg>` instead of the sprite path. This is the framework equivalent of Astro's `is:inline`.
 - Pass **`name`** (registry) or **`icon`** (`*.svg?icon` import), never both. Passing both throws an error.
 - With **`name`**, the root `<svg>` gets **`data-icon="<name>"`** for CSS. With **`icon`**, `data-icon="astro-icon-bridge:import"` is set — style the icon with **`class`** / **`className`** or a wrapper element (see [CSS & styling](/guides/styling/)).

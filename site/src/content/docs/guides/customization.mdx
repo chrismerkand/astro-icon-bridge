@@ -176,10 +176,11 @@ import { Icon } from "astro-icon-bridge/components";
 
 You can mix local icons and multiple Iconify sets in the same project.
 
-<Aside type="danger" title="Server and hybrid output">
-  If you use **`output: 'server'`** or **`output: 'hybrid'`**, every icon from
-  every installed `@iconify-json/*` package may be pulled into the server bundle
-  by default. Configure **`include`** so only the icons you need are bundled —
+<Aside type="danger" title="Server output">
+  With **`output: 'server'`**, every icon from every installed
+  `@iconify-json/*` package may be pulled into the server bundle by default.
+  Configure **`include`** so only the icons you need are loaded and bundled.
+  `include` also filters static builds and the generated `Icon` name union —
   see [Deployment](/guides/deployment/) and
   [`include`](/reference/configuration/#include).
 </Aside>

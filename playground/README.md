@@ -2,7 +2,7 @@
 
 An Astro app in this monorepo that exercises **`astro-icon-bridge`** (`packages/astro-icon-bridge`). Use it to manually verify local icons, Iconify sets, `*.svg?icon` imports, sprite versus inline output, sizing, accessibility props, and the framework-specific `Icon` wrappers.
 
-The integration is configured in **`astro.config.mjs`**: merged `iconDir` folders, named `iconDirs` (`brand:`, `ui:`), and the usual Astro + Vite setup (including Tailwind CSS v4). Change that file when you want to test different integration options.
+The integration is configured in **`astro.config.mjs`**: merged `iconDir` folders, named `iconDirs` (`brand:`, `ui:`), and the usual Astro + Vite setup (including Tailwind CSS v4). UnoCSS is also registered with `injectEntry: false` and loaded only on the `/unocss/` page. Change that file when you want to test different integration options.
 
 ## Routes
 
@@ -12,6 +12,7 @@ The integration is configured in **`astro.config.mjs`**: merged `iconDir` folder
 | `/local-icons/`                                       | `iconDir` / `iconDirs` behavior and config reference (`src/pages/local-icons.astro`)                        |
 | `/map/`                                               | Repeated Iconify icons to inspect sprite `<symbol>` / `<use>` reuse (`src/pages/map.astro`)                 |
 | `/react/`, `/vue/`, `/svelte/`, `/solid/`, `/preact/` | `Icon` from `astro-icon-bridge/react` (and the matching framework entry) inside islands                     |
+| `/unocss/`                                            | UnoCSS `class` utilities on the same `Icon` (`src/pages/unocss.astro`, `uno.config.ts`)                     |
 
 ## Commands
 
@@ -39,5 +40,6 @@ The dev server prints the local URL (Astro’s default is usually `http://localh
 - **`src/components/`** — Framework demos (`react/`, `vue/`, `VueDemos.vue`, `SvelteDemos.svelte`, etc.) and shared UI such as `PageFooter.astro`.
 - **`src/icons/`**, **`src/extra-icons/`**, **`src/brand-icons/`**, **`src/ui-icons/`** — Local SVGs used by the integration config and demos.
 - **`src/assets/`** — Assets such as `import-only.svg` for `?icon` imports outside scanned directories.
+- **`uno.config.ts`** — UnoCSS preset and theme used by the `/unocss/` page.
 
 Package behavior and options are documented in [`packages/astro-icon-bridge/README.md`](../packages/astro-icon-bridge/README.md).

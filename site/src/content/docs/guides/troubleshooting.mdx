@@ -77,16 +77,10 @@ After adding the reference, restart your TypeScript server (`Ctrl+Shift+P → Ty
 
 ### Both `name` and `icon` are passed
 
-Passing both props at the same time is not supported. `icon` takes priority and the `name` value is ignored. In dev mode a console warning is logged:
+Passing both props at the same time is not supported. All components — Astro and framework entries — throw:
 
 ```
-[astro-icon-bridge] Use either "name" or "icon", not both. "icon" takes priority.
-```
-
-The Astro `Icon` component goes further and throws a hard build error:
-
-```
-Error: Use either "name" or "icon", not both.
+Error: [astro-icon-bridge] Use either "name" or "icon", not both.
 ```
 
 **Fix:** Remove whichever prop you did not intend to use.
@@ -154,7 +148,7 @@ Or in CSS:
 }
 ```
 
-### Icon color does not change with `color` or Tailwind `text-*`
+### Icon color does not change with `color` or utility `text-*` classes
 
 The source SVG uses a hard-coded fill value instead of `currentColor`. Fix this with an SVGO plugin:
 
@@ -175,20 +169,27 @@ This replaces any `fill` or `stroke` values with `currentColor` so CSS `color` c
 
 ### Sprite icon (`<use>`) does not pick up CSS in a `<style>` block
 
-Styles that target elements **inside** a `<use>` reference (such as `path` or `circle`) may not work as expected, because the referenced content is isolated from the outer document's styles. If `[data-icon="…"] path { … }` has no effect, use `:global(…)` to reach past the isolation:
+A `<use>` reference creates a shadow tree. CSS selectors from the document — including `:global(…)` — cannot target elements **inside** the referenced `<symbol>`. `:global()` only bypasses Astro’s scoping; it does not cross the shadow boundary.
+
+Use inherited values such as `currentColor` or CSS custom properties on the root `<svg>`:
+
+```astro
+<Icon name="logo" class="text-brand" />
+```
+
+If you need to style inner paths or circles directly, render the icon inline so the SVG contents are in the light DOM:
+
+```astro
+<Icon name="logo" is:inline />
+```
 
 ```astro
 <style>
+  /* Inline SVG: now the path is in the document. */
   :global([data-icon="logo"] path) {
     stroke-width: 2;
   }
 </style>
-```
-
-Or force inline rendering for that icon with `is:inline` to skip the sprite entirely:
-
-```astro
-<Icon name="logo" is:inline />
 ```
 
 ---
@@ -210,11 +211,13 @@ See [Framework islands](/guides/frameworks/) for full setup.
 
 ### Icon renders on server but is missing in the browser after hydration
 
-Framework icons render as **inline SVG** — there is no hydration problem in the traditional sense. If the icon disappears after hydration, check:
+Framework icons use the shared sprite system: SSR emits a fallback `<symbol>` inside the rendered `<svg>`, and the client registers the symbol in `#icon-sprite` before rendering a `<use>`. If the icon disappears after hydration, check:
 
 1. The `client:*` directive is set on the island component wrapping the icon.
 2. The framework peer package (`react`, `vue`, etc.) is installed.
 3. The `@astrojs/*` framework integration is registered in `astro.config.mjs`.
+4. The `#icon-sprite` registration is running in the browser (check for errors in the console).
+5. Use `isInline` on the framework component to confirm the icon data itself is present; if the inline version works, the issue is in sprite registration or hydration.
 
 ---
 
@@ -222,7 +225,7 @@ Framework icons render as **inline SVG** — there is no hydration problem in th
 
 ### Server bundle is very large after adding Iconify sets
 
-Every installed `@iconify-json/*` package is included by default. Configure `include` to ship only what your server routes actually use:
+Every installed `@iconify-json/*` package is loaded by default. Configure `include` to limit what is loaded in every mode — and, for server output, what is bundled:
 
 ```js title="astro.config.mjs"
 iconBridge({
@@ -236,7 +239,7 @@ See [Deployment & SSR bundles](/guides/deployment/) for more.
 
 ### Iconify icons work in `dev` but are missing in the production server build
 
-This usually means the icons are not listed in `include`. The dev server resolves icons on demand; the production server only ships what is explicitly included. Add the missing icon names to the `include` map.
+`include` is applied in every output mode, including dev. If an icon is missing, confirm it is listed in `include`; unlisted icons are not loaded in either dev or production. If you changed `include`, restart the dev server so the collection map is rebuilt. Without `include`, all installed `@iconify-json/*` icons are available in both modes.
 
 ---
 
