@@ -28,12 +28,14 @@ export default function iconBridge(
               external,
             },
             optimizeDeps: {
+              // Pre-bundling these entry points makes Vite/Rolldown apply the
+              // default JSX runtime, which fails for the Solid component.
               exclude: [
-                "astro-icon-bridge/components/react",
-                "astro-icon-bridge/components/preact",
-                "astro-icon-bridge/components/solid",
-                "astro-icon-bridge/components/svelte",
-                "astro-icon-bridge/components/vue",
+                "astro-icon-bridge/react",
+                "astro-icon-bridge/preact",
+                "astro-icon-bridge/solid",
+                "astro-icon-bridge/svelte",
+                "astro-icon-bridge/vue",
               ],
             },
           },
