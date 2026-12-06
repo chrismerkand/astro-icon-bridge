@@ -32,7 +32,7 @@ A **pnpm workspace** with the npm package, a manual test app, and documentation 
 | [`playground/`](./playground/)                                | Astro app used to exercise the integration ([playground README](./playground/README.md)) |
 | [`site/`](./site/)                                            | [Starlight](https://starlight.astro.build) docs site (private package in this repo)      |
 
-**Repository:** [github.com/chrismerkand/astro-icon-bridge](https://github.com/chrismerkand/astro-icon-bridge) · **Issues:** [github.com/chrismerkand/astro-icon-bridge/issues](https://github.com/chrismerkand/astro-icon-bridge/issues)
+**Repository:** [github.com/chrismerkand/astro-icon-bridge](https://github.com/chrismerkand/astro-icon-bridge) · **Issues:** [github.com/chrismerkand/astro-icon-bridge/issues](https://github.com/chrismerkand/astro-icon-bridge/issues) · **Docs:** [chrismerkand.github.io/astro-icon-bridge](https://chrismerkand.github.io/astro-icon-bridge/)
 
 ## Developing locally
 
@@ -77,6 +77,12 @@ pnpm format
 ```sh
 pnpm lint
 ```
+
+## Contributing
+
+Read [`CONTRIBUTING.md`](./CONTRIBUTING.md) before opening a pull request. This project follows the [`CODE_OF_CONDUCT.md`](./CODE_OF_CONDUCT.md), and security issues should be reported privately as described in [`SECURITY.md`](./SECURITY.md).
+
+Maintainers can find the release process in [`RELEASING.md`](./RELEASING.md).
 
 ## Origin
 
