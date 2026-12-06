@@ -1,5 +1,11 @@
 # astro-icon-bridge Changelog
 
+## 0.1.2
+
+### Patch Changes
+
+- [#21](https://github.com/chrismerkand/astro-icon-bridge/pull/21) [`addd105158137ca0d43db68a900561a5d353af892faa4534d4ba1be1e23abb5f`](https://github.com/chrismerkand/astro-icon-bridge/commit/addd105158137ca0d43db68a900561a5d353af892faa4534d4ba1be1e23abb5f) Thanks [@chrismerkand](https://github.com/chrismerkand)! - Fix the Solid component in Vite dev mode by excluding the public framework entry points from dependency optimization. Vite/Rolldown was pre-bundling `astro-icon-bridge/solid` with the default JSX runtime and failed to find the `jsx` export in `solid-js`.
+
 ## 0.1.1
 
 ### Patch Changes
