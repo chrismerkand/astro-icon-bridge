@@ -29,7 +29,7 @@ All options are optional. Defaults are noted per option below.
 **Type:** `Record<string, string[]>`  
 **Default:** `{}` (all installed `@iconify-json/*` icons are included)
 
-Filter which Iconify icons to include in the final server bundle. Only relevant for `output: 'server'` or `output: 'hybrid'` — static builds resolve everything at build time.
+Filter which Iconify icons are loaded. Applies in every output mode: in static builds it limits build-time data and the generated `Icon` name union; in `output: 'server'` it also limits the server bundle. Unlisted icons are unavailable.
 
 ```js {7-12}
 import { defineConfig } from "astro/config";
@@ -51,9 +51,9 @@ export default defineConfig({
 
 <Aside type="caution">
   Without `include`, **all icons from every installed `@iconify-json/*`
-  package** are included in the server bundle. For large sets this can add
-  megabytes to your deployed function. See [Deployment & SSR
-  bundles](/guides/deployment/) for guidance.
+  package** are loaded. In server output they are included in the server
+  bundle; for large sets this can add megabytes to your deployed function.
+  See [Deployment & SSR bundles](/guides/deployment/) for guidance.
 </Aside>
 
 ---

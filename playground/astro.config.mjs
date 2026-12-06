@@ -6,9 +6,12 @@ import preact from "@astrojs/preact";
 import solid from "@astrojs/solid-js";
 import iconBridge from "astro-icon-bridge";
 import tailwindcss from "@tailwindcss/vite";
+import UnoCSS from "unocss/astro";
 
 // Local icon directory demos: `/local-icons/` (`local-icons.astro`).
 // Iconify `include` subset (MDI home + download): `/iconify-subset/` (`iconify-subset.astro`).
+// UnoCSS demo: `/unocss/` (`unocss.astro`). Injected per-page so it does not
+// interfere with the Tailwind pages.
 // https://astro.build/config
 export default defineConfig({
   integrations: [
@@ -19,6 +22,7 @@ export default defineConfig({
     // Vue and Svelte use their own file extensions — no include needed
     vue(),
     svelte(),
+    UnoCSS({ injectEntry: false }),
     iconBridge({
       iconDir: ["src/icons", "src/extra-icons"],
       iconDirs: {

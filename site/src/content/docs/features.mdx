@@ -5,7 +5,7 @@ description: Everything Astro Icon Bridge can do — local SVGs, Iconify, framew
 
 import { Card, CardGrid, Aside, Tabs, TabItem } from '@astrojs/starlight/components';
 
-Astro Icon Bridge is a **build-time SVG icon integration** for Astro. Icons are resolved, optimized, and inlined at build time — there is no client-side icon runtime shipped to the browser.
+Astro Icon Bridge is a **build-time SVG icon integration** for Astro. Icons are resolved and optimized ahead of rendering. Astro icons render as shared sprite symbols by default, or as inline SVG when requested; framework islands use the same sprite system. There is no separate icon-library runtime shipped to the browser.
 
 ## Feature overview
 
@@ -23,7 +23,7 @@ Astro Icon Bridge is a **build-time SVG icon integration** for Astro. Icons are 
     Import any `.svg` file as icon data with `?icon` and pass it to `icon={…}`. Useful for one-off SVGs outside a shared icon directory.
   </Card>
   <Card title="Sprites" icon="list-format">
-    Repeated uses of the same icon share a `<symbol>` / `<use>` sprite pair automatically, keeping HTML smaller on icon-heavy pages.
+    Every non-inline icon renders as a `<symbol>` / `<use>` pair. The first use of an icon emits the symbol; repeated uses share it, keeping HTML smaller on icon-heavy pages.
   </Card>
   <Card title="SVGO optimization" icon="approve-check">
     Local SVG files are optimized with [SVGO](https://github.com/svg/svgo) at build time. Fine-tune behavior with `svgoOptions` in the integration config.
@@ -31,8 +31,8 @@ Astro Icon Bridge is a **build-time SVG icon integration** for Astro. Icons are 
   <Card title="Multiple icon directories" icon="open-book">
     Map prefixes to directories with `iconDirs`. Reference `brand:logo` from `src/brand-icons/logo.svg` — mix as many named sets as you need.
   </Card>
-  <Card title="SSR bundle control" icon="setting">
-    For server or hybrid output, use `include` to ship only the specific Iconify icons your server routes actually use — not the entire set.
+  <Card title="Iconify filtering" icon="setting">
+    Use `include` to load only the Iconify icons you use. It filters static builds too, and limits the server bundle in server output.
   </Card>
 </CardGrid>
 
@@ -126,9 +126,9 @@ The same `icon` prop works in framework adapters too. See [SVG imports](/guides/
 
 ## Sprites
 
-When the same icon is used more than once on a page, the first render emits a `<symbol>` in a hidden `<svg>`, and subsequent renders emit a `<use>` referencing it. This reduces HTML size on icon-heavy pages without any configuration.
+Every non-inline icon renders through a `<symbol>` / `<use>` pair, even when it appears only once. The first use of a given icon on a page emits the symbol in the shared sprite; later uses reference the same symbol. Repeated icons therefore share one definition, which reduces HTML size on icon-heavy pages without any configuration.
 
-The same sprite system covers Astro components and framework islands. Framework components register missing symbols in the shared `#icon-sprite` element on the client and emit a fallback symbol during SSR, so repeated icons stay deduplicated across frameworks.
+The same sprite system covers Astro components and framework islands. Framework components register missing symbols in the shared `#icon-sprite` element on the client and emit a fallback symbol inside the rendered `<svg>` during SSR, so icons stay deduplicated across frameworks.
 
 Set `is:inline` on the Astro `Icon` — or `isInline` on a framework component — to bypass the sprite and render a full inline `<svg>` instead.
 
@@ -177,7 +177,7 @@ See [Configuration](/reference/configuration/#icondirs) for details on `iconDir`
 
 ## CSS styling via `data-icon`
 
-Every icon rendered with `name` receives a `data-icon` attribute matching the icon name. Use it as a CSS hook without adding extra classes:
+Every icon rendered with `name` receives a `data-icon` attribute matching the icon name. Imported `?icon` SVGs receive a stable import marker instead. Use the attribute as a CSS hook without adding extra classes:
 
 ```css
 [data-icon] {
@@ -196,7 +196,7 @@ See [CSS & styling](/guides/styling/) for more patterns.
 
 ## SSR bundle control
 
-When `output` is `server` or `hybrid`, all icons from every installed Iconify set may be pulled into the server bundle by default. Use `include` to restrict this:
+`include` filters which Iconify icons are loaded in every output mode. In server output it also controls the server bundle; in static builds it limits build-time data and the generated `Icon` name union. Use it to keep large sets under control:
 
 ```js title="astro.config.mjs"
 iconBridge({

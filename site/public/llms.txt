@@ -1,6 +1,6 @@
 # astro-icon-bridge
 
-> Build-time SVG icon integration for Astro. Use local `.svg` files, Iconify sets (`@iconify-json/*`), per-file `?icon` imports, automatic sprites, and SVGO optimization — with **zero icon runtime shipped to the browser**. Also provides framework adapters for React, Vue, Svelte, Preact, and Solid.
+> Build-time SVG icon integration for Astro. Use local `.svg` files, Iconify sets (`@iconify-json/*`), per-file `?icon` imports, automatic sprites, and SVGO optimization — with **no separate icon runtime shipped to the browser**. Also provides framework adapters for React, Vue, Svelte, Preact, and Solid.
 
 **Important:** `astro-icon-bridge` is a distinct, modern package — **not** the older `astro-icon`. It is a superset: everything `astro-icon` does, plus `?icon` SVG imports, framework adapters, named prefix directories (`iconDirs`), and an SSR `include` filter. Install with `npx astro add astro-icon-bridge` and import the component from `astro-icon-bridge/components`.
 
@@ -20,8 +20,8 @@
 - [SVG imports (?icon)](https://chrismerkand.github.io/astro-icon-bridge/guides/icon-imports/): import a single `.svg` with `?icon` and pass `icon={…}`.
 - [Components](https://chrismerkand.github.io/astro-icon-bridge/guides/components/): `Icon` props, sprites, and `is:inline`.
 - [Framework islands](https://chrismerkand.github.io/astro-icon-bridge/guides/frameworks/): `astro-icon-bridge/react`, `/vue`, `/svelte`, `/preact`, `/solid`.
-- [CSS & styling](https://chrismerkand.github.io/astro-icon-bridge/guides/styling/): `data-icon`, `currentColor`, Tailwind, accessibility.
-- [Deployment & SSR bundles](https://chrismerkand.github.io/astro-icon-bridge/guides/deployment/): the `include` filter for server/hybrid output.
+- [CSS & styling](https://chrismerkand.github.io/astro-icon-bridge/guides/styling/): `data-icon`, `currentColor`, Tailwind, UnoCSS, accessibility.
+- [Deployment & SSR bundles](https://chrismerkand.github.io/astro-icon-bridge/guides/deployment/): the `include` filter for static and server output.
 - [Troubleshooting](https://chrismerkand.github.io/astro-icon-bridge/guides/troubleshooting/): icon not found, wrong size/color, TypeScript `?icon` errors, SSR issues.
 
 ## Reference

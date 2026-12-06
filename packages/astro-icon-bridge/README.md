@@ -6,7 +6,7 @@
 [![npm downloads](https://img.shields.io/npm/dm/astro-icon-bridge)](https://www.npmjs.com/package/astro-icon-bridge)
 [![license](https://img.shields.io/npm/l/astro-icon-bridge)](./LICENSE)
 
-An [Astro integration](https://docs.astro.build/en/guides/integrations-guide/) that adds an `Icon` component for inlining SVGs at build time. Local files and [Iconify](https://iconify.design) sets are optimized with [SVGO](https://github.com/svg/svgo), repeated icons on a page share a sprite when not inlined, and nothing extra ships to the browser as a runtime.
+An [Astro integration](https://docs.astro.build/en/guides/integrations-guide/) that adds an `Icon` component which renders optimized SVGs ahead of rendering. Local files and [Iconify](https://iconify.design) sets are optimized with [SVGO](https://github.com/svg/svgo). Every non-inline icon uses a shared `<symbol>` / `<use>` sprite, and repeated icons share one symbol. No separate icon runtime ships to the browser.
 
 **Features**
 
@@ -25,7 +25,7 @@ An [Astro integration](https://docs.astro.build/en/guides/integrations-guide/) t
 | Per-directory named prefixes          | ✅                | ❌                    |
 | `?icon` import for one-off SVGs       | ✅                | ❌                    |
 | React / Vue / Svelte / Preact / Solid | ✅                | ❌                    |
-| Zero browser runtime                  | ✅                | ❌                    |
+| No separate icon runtime              | ✅                | ❌                    |
 | SVGO optimization                     | ✅                | ✅                    |
 
 - [Installation](#installation)
@@ -98,7 +98,7 @@ import { Icon } from "astro-icon-bridge/components";
 <Icon name="mdi:account" />
 ```
 
-For server or hybrid output, [limit which icons are bundled](#include) with `include` so the server bundle stays small.
+Use [`include`](#include) to filter which Iconify icons are loaded. It also limits the server bundle for server output.
 
 ### Imported SVGs (`?icon`)
 
@@ -156,6 +156,8 @@ import { Icon } from "astro-icon-bridge/components";
 <Icon name="annotation" class="text-red-500" />
 ```
 
+The `class` / `className` props work with Tailwind, UnoCSS, or plain CSS. See the [CSS & styling guide](https://chrismerkand.github.io/astro-icon-bridge/guides/styling/) for UnoCSS setup and sprite styling notes.
+
 ### Framework islands
 
 Use the matching subpath so icons work inside framework components:
@@ -168,7 +170,7 @@ Use the matching subpath so icons work inside framework components:
 
 Install the corresponding peer (`react`, `vue`, etc.) for the integration you use.
 
-Framework components use the same shared sprite system as the Astro `Icon`. During SSR they emit a fallback `<symbol>`; on the client they register it in `#icon-sprite` and render a `<use>`. Pass **`isInline`** to render a full inline `<svg>` instead (the framework equivalent of `is:inline`).
+Framework components use the same shared sprite system as the Astro `Icon`. During SSR they emit a fallback `<symbol>` inside the rendered `<svg>`; on the client they register it in `#icon-sprite` and render a `<use>`. Pass **`isInline`** to render a full inline `<svg>` instead (the framework equivalent of `is:inline`).
 
 You can still compose with Astro’s [slots and children](https://docs.astro.build/en/guides/framework-components/#passing-children-to-framework-components) where the framework supports it.
 
@@ -178,7 +180,7 @@ Options are passed to `iconBridge({ ... })` in `astro.config.mjs`.
 
 ### `include`
 
-For `output: 'server'` or `output: 'hybrid'`, list the Iconify icons (or whole sets with `"*"`) that should be bundled. Unlisted icons are not included in the server bundle.
+Filter which Iconify icons are loaded in every output mode. In `output: 'server'` this also controls the server bundle; in static builds it limits build-time data and the generated `Icon` name union. Unlisted icons are unavailable.
 
 ```js
 import { defineConfig } from "astro/config";

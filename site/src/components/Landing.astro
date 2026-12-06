@@ -30,7 +30,7 @@ const features = [
 	},
 	{
 		title: 'Sprites',
-		desc: 'Repeated uses of the same icon share <symbol> / <use> output automatically — smaller HTML on icon-heavy pages.',
+		desc: 'Every non-inline icon uses <symbol> / <use>; repeated icons share one symbol — smaller HTML on icon-heavy pages.',
 		icon: 'lucide:copy',
 		href: '/features/#sprites',
 	},
@@ -47,8 +47,8 @@ const features = [
 		href: '/reference/configuration/#icondirs',
 	},
 	{
-		title: 'SSR bundle control',
-		desc: 'For server or hybrid output, include limits which Iconify icons ship in server bundles so you don\'t pull in whole sets.',
+		title: 'Iconify filtering',
+		desc: 'include limits which Iconify icons are loaded in every mode — and which ones ship in server bundles.',
 		icon: 'lucide:server',
 		href: '/guides/deployment/',
 	},
@@ -114,10 +114,10 @@ const mobileTiles = [
 				<span class="eyebrow-dot"></span>
 				Icon integration for Astro
 			</span>
-			<h1>Every icon you need.<br /><span class="grad-text">Zero runtime.</span></h1>
+			<h1>Every icon you need.<br /><span class="grad-text">No icon runtime.</span></h1>
 			<p class="lead">
 				Local SVGs, 300,000+ Iconify icons, sprites, and framework adapters — resolved and
-				optimized at build time. Nothing shipped to the browser.
+				optimized ahead of rendering. No separate icon runtime shipped to the browser.
 			</p>
 			<div class="actions">
 				<a class="cta" href={`${base}/getting-started/`}>

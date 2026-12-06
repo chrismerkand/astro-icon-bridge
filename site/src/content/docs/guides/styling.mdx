@@ -1,6 +1,6 @@
 ---
 title: CSS & styling
-description: Color, size, data-icon, Tailwind, scoped CSS, and framework islands.
+description: Color, size, data-icon, Tailwind, UnoCSS, scoped CSS, and framework islands.
 ---
 
 import { Aside } from '@astrojs/starlight/components';
@@ -46,7 +46,7 @@ import { Icon } from "astro-icon-bridge/components";
 
 ## Color: `currentColor` and `fill`
 
-Many SVGs use **`fill="currentColor"`** (or inherit). In that case, CSS **`color`** (or Tailwind **`text-*`**) controls the icon color:
+Many SVGs use **`fill="currentColor"`** (or inherit). In that case, CSS **`color`** (or Tailwind/UnoCSS **`text-*`**) controls the icon color:
 
 ```astro
 ---
@@ -73,7 +73,9 @@ import { Icon } from "astro-icon-bridge/components";
 
 ## Scoped `<style>` in `.astro` files
 
-Styles in `<style>` are **scoped** by default. Selectors like `[data-icon]` still match the `Icon` output because Astro adds the scope attribute to the **element itself**, not to the attribute selector — so attribute-based selectors continue to work correctly. However, targeting **child elements inside the SVG** (such as `path` or `circle`) may require **`:global(...)`** to reach past Astro's scoping.
+Styles in `<style>` are **scoped** by default. For the Astro `Icon`, the parent’s scope attribute is forwarded through `...rest`, so selectors like `[data-icon]` can match the root `<svg>`. Framework islands are separate components: style them with global CSS or pass a `class` / `className` instead.
+
+`<use>` creates a shadow tree. CSS selectors from the document, including `:global(...)`, **cannot** target elements inside a sprite `<use>` reference. Use `currentColor`, CSS custom properties on the root `<svg>`, or render the icon inline with `is:inline` / `isInline` when you need to target inner paths directly.
 
 ```astro
 <style>
@@ -81,7 +83,14 @@ Styles in `<style>` are **scoped** by default. Selectors like `[data-icon]` stil
   [data-icon="logo"] {
     color: var(--brand);
   }
-  /* If you must pierce inner SVG parts */
+</style>
+```
+
+```astro
+<!-- Put the SVG contents in the light DOM before targeting inner elements -->
+<Icon name="logo" is:inline />
+
+<style>
   :global([data-icon="logo"] path) {
     stroke-width: 2;
   }
@@ -105,6 +114,62 @@ Common utilities:
 - **Size:** `size-6`, `w-8 h-8`, `h-5 w-auto`
 - **Color:** `text-slate-900`, `text-primary` (if you define `primary` in your theme)
 - **Layout:** `inline-block`, `shrink-0`, `align-middle`
+
+## UnoCSS
+
+[UnoCSS](https://unocss.dev/) works through the same `class` / `className` props. The recommended setup is the official Astro integration:
+
+```sh
+pnpm add -D unocss @unocss/astro
+```
+
+```js title="astro.config.mjs"
+import { defineConfig } from "astro/config";
+import UnoCSS from "unocss/astro";
+import iconBridge from "astro-icon-bridge";
+
+export default defineConfig({
+  integrations: [
+    UnoCSS(),
+    iconBridge(),
+  ],
+});
+```
+
+Create `uno.config.ts` with a preset. `presetWind4` is Tailwind 4 compatible; use `presetWind3` if you are migrating from the older `presetUno`.
+
+```ts title="uno.config.ts"
+import { defineConfig, presetWind4 } from "unocss";
+
+export default defineConfig({
+  presets: [presetWind4()],
+  theme: {
+    colors: {
+      primary: "var(--color-primary)",
+    },
+  },
+});
+```
+
+`@unocss/astro` injects `uno.css` into every page by default. If you only want UnoCSS on some pages, set `UnoCSS({ injectEntry: false })` and import it from those pages instead:
+
+```astro
+---
+import "uno.css";
+---
+```
+
+Use the same utilities you would use with Tailwind:
+
+```astro
+---
+import { Icon } from "astro-icon-bridge/components";
+---
+
+<Icon name="logo" class="size-8 text-primary shrink-0" aria-hidden="true" />
+```
+
+React and Preact use **`className`**; Vue, Svelte, and Solid use **`class`**. UnoCSS extracts complete class strings from your source files, so use a safelist or write complete class names for dynamic values.
 
 ## Global stylesheets
 

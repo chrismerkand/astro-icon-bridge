@@ -1,6 +1,6 @@
 # astro-icon-bridge — Full Documentation
 
-> Build-time SVG icon integration for Astro. Local `.svg` files, Iconify sets, `?icon` imports, automatic sprites, and SVGO optimization — with **no client-side icon runtime**. Framework adapters for React, Vue, Svelte, Preact, and Solid.
+> Build-time SVG icon integration for Astro. Local `.svg` files, Iconify sets, `?icon` imports, automatic sprites, and SVGO optimization — with **no separate icon-library runtime**. Framework adapters for React, Vue, Svelte, Preact, and Solid include their own component code.
 >
 > Homepage: https://chrismerkand.github.io/astro-icon-bridge/ · npm: https://www.npmjs.com/package/astro-icon-bridge · GitHub: https://github.com/chrismerkand/astro-icon-bridge
 
@@ -114,7 +114,7 @@ Third-party integrations are not handled by `@astrojs/upgrade`. Install the late
 
 ## Features
 
-A **build-time** SVG icon integration. Icons are resolved, optimized, and inlined at build time — no client-side icon runtime is shipped.
+A **build-time** SVG icon integration. Icons are resolved and optimized ahead of rendering. Non-inline icons render as `<symbol>` / `<use>` sprites; no separate icon-library runtime is shipped.
 
 ### Local SVG files
 
@@ -151,7 +151,7 @@ Browse sets at https://icon-sets.iconify.design/ or https://icones.js.org/. Mix 
 | Preact | `import Icon from "astro-icon-bridge/preact"` |
 | Solid | `import Icon from "astro-icon-bridge/solid"` |
 
-Framework icons use the same shared sprite system as the Astro component. During SSR each icon emits a fallback `<symbol>`; on the client the component registers the symbol in `#icon-sprite` and renders a `<use>`. Pass `isInline` to render a full inline `<svg>` instead (the framework equivalent of Astro's `is:inline`).
+Framework icons use the same shared sprite system as the Astro component. During SSR each icon emits a fallback `<symbol>` inside the rendered `<svg>`; on the client the component registers the symbol in `#icon-sprite` and renders a `<use>`. Pass `isInline` to render a full inline `<svg>` instead (the framework equivalent of Astro's `is:inline`).
 
 ### SVG imports (`?icon`)
 
@@ -170,7 +170,7 @@ The same `icon` prop works in framework adapters.
 
 ### Sprites
 
-When the same icon is used more than once on a page, the first render emits a `<symbol>` in a hidden `<svg>` and later renders emit a `<use>` referencing it — smaller HTML on icon-heavy pages, no configuration needed. Symbols use deterministic IDs: `icon:<set>:<name>` for registry icons and `icon:import:<hash>` for `?icon` imports.
+Every non-inline icon renders as a `<symbol>` / `<use>` pair, even when used only once. The first use of an icon on a page emits the symbol; later uses share it — smaller HTML on icon-heavy pages, no configuration needed. Symbols use deterministic IDs: `icon:<set>:<name>` for registry icons and `icon:import:<hash>` for `?icon` imports.
 
 The same sprite is shared with framework islands. Set `is:inline` on the Astro `Icon`, or `isInline` on a framework component, to bypass the sprite and render a full inline `<svg>`.
 
@@ -218,9 +218,43 @@ Icons imported with `?icon` use a stable marker instead of a file name: the Astr
 
 Rename this attribute with the `dataAttr` option (e.g. `dataAttr: "data-astro-icon"`) if `data-icon` collides with another library, or set `dataAttr: false` to disable it. See the `dataAttr` entry under Configuration Reference.
 
+### UnoCSS
+
+UnoCSS uses the same `class` / `className` props. Install the official Astro integration:
+
+```sh
+pnpm add -D unocss @unocss/astro
+```
+
+```js
+// astro.config.mjs
+import { defineConfig } from "astro/config";
+import UnoCSS from "unocss/astro";
+import iconBridge from "astro-icon-bridge";
+
+export default defineConfig({
+  integrations: [UnoCSS(), iconBridge()],
+});
+```
+
+```ts
+// uno.config.ts
+import { defineConfig, presetWind4 } from "unocss";
+
+export default defineConfig({
+  presets: [presetWind4()],
+});
+```
+
+`@unocss/astro` injects `uno.css` by default. Use `injectEntry: false` and import `uno.css` yourself if you only want UnoCSS on specific pages. React and Preact use `className`; Vue, Svelte, and Solid use `class`.
+
+```astro
+<Icon name="mdi:account" class="size-6 text-primary shrink-0" />
+```
+
 ### SSR bundle control
 
-For `output: 'server'` or `'hybrid'`, all icons from every installed Iconify set may be pulled into the server bundle. Restrict with `include`:
+`include` filters which Iconify icons are loaded in every output mode. In `output: 'server'` it also limits the server bundle; in static builds it limits build-time data and the generated `Icon` name union. Unlisted icons are unavailable. Use it to keep large sets under control:
 
 ```js
 iconBridge({
@@ -241,7 +275,7 @@ Pass options to `iconBridge({ … })` in `astro.config.mjs`. All options are opt
 - **Type:** `Record<string, string[]>`
 - **Default:** `{}` (all installed `@iconify-json/*` icons are included)
 
-Filter which Iconify icons end up in the server bundle. Only relevant for `output: 'server'` or `'hybrid'` — static builds resolve everything at build time. Without `include`, **all icons from every installed `@iconify-json/*` package** are bundled, which can add megabytes for large sets. Use `mdi: ['*']` to include an entire set deliberately.
+Filter which Iconify icons are loaded. Applies in every output mode: in static builds it limits build-time data and the generated `Icon` name union; in `output: 'server'` it also limits the server bundle. Unlisted icons are unavailable. Without `include`, **all icons from every installed `@iconify-json/*` package** are loaded, which can add megabytes to a server bundle for large sets. Use `mdi: ['*']` to include an entire set deliberately.
 
 ```js
 iconBridge({

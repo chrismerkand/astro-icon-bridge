@@ -9,17 +9,16 @@ Astro Icon Bridge works with any [Astro deployment target](https://docs.astro.bu
 
 ## Rendering modes
 
-Astro supports [three rendering modes](https://docs.astro.build/en/basics/rendering-mode/). Here is how Astro Icon Bridge behaves in each:
+Astro supports static and server output. Astro 5 and earlier also had a `hybrid` mode; Astro 6+ uses `output: 'server'` with per-route `export const prerender = true` instead. Here is how Astro Icon Bridge behaves in each mode:
 
-| Mode                            | How icons are resolved                                                             | Bundle concern                                    |
-| ------------------------------- | ---------------------------------------------------------------------------------- | ------------------------------------------------- |
-| **Static** (`output: 'static'`) | All icons resolved at build time, embedded in HTML                                 | None — no server bundle                           |
-| **Hybrid** (`output: 'hybrid'`) | Pre-rendered routes resolved at build time; server routes resolved at request time | Only server routes need `include`                 |
-| **Server** (`output: 'server'`) | All icons resolved at request time from Iconify data in server bundle              | Configure `include` to avoid shipping entire sets |
+| Mode                            | How icons are resolved                                                             | `include` behavior                                                      |
+| ------------------------------- | ---------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| **Static** (`output: 'static'`) | All icons resolved at build time; non-inline icons use shared sprites              | Optional: limits build-time data and the generated `Icon` union          |
+| **Server** (`output: 'server'`) | Prerendered routes at build time; server routes at request time                    | Must cover icons used by both; also limits the server bundle             |
 
 ## Static sites (no action needed)
 
-For a fully static Astro site, icon resolution happens at build time. Every `<Icon>` becomes an SVG in your HTML output. No `include` configuration is needed.
+For a fully static Astro site, icon resolution happens at build time. Non-inline icons render as a `<symbol>` + `<use>` pair in the HTML output; `is:inline` renders a full inline `<svg>`. `include` is not required, but it can limit build-time data and the generated `Icon` name union.
 
 <Tabs syncKey="package-manager">
 <TabItem label="npm">
@@ -47,9 +46,9 @@ yarn build
 
 The `dist/` folder contains everything — no server JavaScript involved.
 
-## Server and hybrid output
+## Server output
 
-When using an SSR adapter, Iconify icon data from `@iconify-json/*` packages is included in the **server JavaScript bundle** by default. If you install large sets (e.g. `@iconify-json/mdi` with ~7,000 icons), all of them are bundled unless you restrict them with `include`.
+`include` filters Iconify collections in every output mode. With an SSR adapter, the filtered data is included in the **server JavaScript bundle**; if you install large sets (e.g. `@iconify-json/mdi` with ~7,000 icons), all of them are bundled unless you restrict them with `include`. In static builds the same filter limits build-time data and the generated `Icon` name union.
 
 ### Install an adapter
 
@@ -94,7 +93,7 @@ All routes are server-rendered. Use `include` to limit which Iconify icons ship 
 
 ```js title="astro.config.mjs"
 import { defineConfig } from "astro/config";
-import vercel from "@astrojs/vercel/serverless";
+import vercel from "@astrojs/vercel";
 import iconBridge from "astro-icon-bridge";
 
 export default defineConfig({
@@ -119,9 +118,9 @@ export default defineConfig({
   megabytes of JSON to your deployed function.
 </Aside>
 
-### Hybrid output (`output: 'hybrid'`)
+### Prerendered routes in server output
 
-Pre-rendered (static) routes resolve icons at build time. Only **server-rendered** routes need icons bundled. Configure `include` for the icons used on those routes:
+In Astro 6+, individual routes can still be prerendered with `export const prerender = true` while `output` stays `server`. Prerendered routes resolve icons at build time; server-rendered routes resolve them at request time. Both use the same filtered collection map, so `include` must list every icon used by **both** kinds of routes. It also limits what is bundled for the server routes:
 
 ```js title="astro.config.mjs"
 import { defineConfig } from "astro/config";
@@ -129,7 +128,7 @@ import node from "@astrojs/node";
 import iconBridge from "astro-icon-bridge";
 
 export default defineConfig({
-  output: "hybrid",
+  output: "server",
   adapter: node({ mode: "standalone" }),
   integrations: [
     iconBridge({
@@ -141,11 +140,17 @@ export default defineConfig({
 });
 ```
 
-Pages that use `export const prerender = true` are built statically — their icons do not need to be in `include`. Only the dynamic (non-prerendered) routes need it.
+```astro title="src/pages/about.astro"
+---
+export const prerender = true;
+---
+```
+
+Include every icon used by prerendered routes as well as server routes.
 
 ## Icons work in `dev` but are missing in production
 
-The dev server resolves Iconify icons on demand from disk. The production server only serves what was bundled at build time via `include`. If an icon appears in dev but disappears in production, add it to the `include` map.
+`include` is applied in dev as well as production. If an icon is missing, confirm it is listed in `include`; unlisted icons are unavailable in both modes. If you changed the config, restart the dev server so the collection map is rebuilt. Without `include`, all installed `@iconify-json/*` icons are available in both modes.
 
 ```diff title="astro.config.mjs"
 iconBridge({
