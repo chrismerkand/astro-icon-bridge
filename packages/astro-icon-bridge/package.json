@@ -121,9 +121,9 @@
     }
   },
   "dependencies": {
-    "@iconify/tools": "^5.0.12",
+    "@iconify/tools": "^5.0.14",
     "@iconify/types": "^2.0.0",
-    "@iconify/utils": "^3.1.3"
+    "@iconify/utils": "^3.1.7"
   },
   "devDependencies": {
     "@iconify-json/ri": "*",
