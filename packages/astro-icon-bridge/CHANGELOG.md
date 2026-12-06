@@ -1,5 +1,11 @@
 # astro-icon-bridge Changelog
 
+## 0.1.3
+
+### Patch Changes
+
+- [#23](https://github.com/chrismerkand/astro-icon-bridge/pull/23) [`8e24ff2961b8c707157bf692f9d0fbb25e8b7b255470d98859548dd727c5b41c`](https://github.com/chrismerkand/astro-icon-bridge/commit/8e24ff2961b8c707157bf692f9d0fbb25e8b7b255470d98859548dd727c5b41c) Thanks [@chrismerkand](https://github.com/chrismerkand)! - Fix static sprite collection for pages whose `<body>` has attributes, and stop shipping the sprite-relocation script in static builds. The helper is now injected only for dev and server output, where it is needed.
+
 ## 0.1.2
 
 ### Patch Changes
