@@ -3,3 +3,6 @@ contact_links:
   - name: 📘 Documentation
     url: https://chrismerkand.github.io/astro-icon-bridge
     about: Read the official documentation
+  - name: 💬 Discussions
+    url: https://github.com/chrismerkand/astro-icon-bridge/discussions
+    about: Ask questions and share ideas with the community
