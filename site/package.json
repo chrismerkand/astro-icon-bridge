@@ -17,7 +17,7 @@
     "@fontsource-variable/plus-jakarta-sans": "^5.2.8",
     "@fontsource-variable/space-grotesk": "^5.2.10",
     "@fontsource/ibm-plex-mono": "^5.2.7",
-    "astro": "^7.0.7",
+    "astro": "^7.4.14",
     "astro-icon-bridge": "workspace:*"
   },
   "devDependencies": {
