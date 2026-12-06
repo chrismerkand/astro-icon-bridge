@@ -1,5 +1,11 @@
 # astro-icon-bridge Changelog
 
+## 0.1.1
+
+### Patch Changes
+
+- [#19](https://github.com/chrismerkand/astro-icon-bridge/pull/19) [`2a177872e34c0bdce8e1e78c47d5ee597febfb00c1a6c56044a5528e4f1ef33f`](https://github.com/chrismerkand/astro-icon-bridge/commit/2a177872e34c0bdce8e1e78c47d5ee597febfb00c1a6c56044a5528e4f1ef33f) Thanks [@chrismerkand](https://github.com/chrismerkand)! - Fix framework component builds by shipping the client sprite registry inside `components/`. `astro-icon-bridge@0.1.0` failed to resolve `../../src/sprite-registry` for React, Vue, Svelte, Preact, and Solid consumers because `src/` is not included in the npm package.
+
 ## 0.1.0
 
 ### Breaking
